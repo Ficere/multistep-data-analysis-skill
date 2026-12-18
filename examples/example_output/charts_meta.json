@@ -1,0 +1,226 @@
+{
+  "charts": {
+    "q1": {
+      "chart": "histogram",
+      "files": {
+        "svg": "q1.svg",
+        "data": "q1_data.csv"
+      },
+      "texts": [
+        "Data overview",
+        "n = 89; 12 bins, width 3.191",
+        "Count",
+        "strength",
+        "0",
+        "5",
+        "10",
+        "30",
+        "40",
+        "50",
+        "60"
+      ],
+      "caption": "**Data overview.** Count by strength. Histogram with 12 bins (bin width 3.191); n = 89 observations. n = 89; 12 bins, width 3.191.",
+      "draw": {},
+      "canvas_mm": [
+        90,
+        72
+      ],
+      "png_dpi": null,
+      "missing_glyphs": [],
+      "analysis_id": "q1"
+    },
+    "q2": {
+      "chart": "bar",
+      "files": {
+        "svg": "q2.svg",
+        "data": "q2_data.csv"
+      },
+      "texts": [
+        "Strength by curing age",
+        "one-way ANOVA: F(2, 86) = 7.696, p < 0.001, eta-squared = 0.1518",
+        "strength",
+        "age",
+        "0",
+        "20",
+        "40",
+        "60",
+        "42.8",
+        "7",
+        "n=29",
+        "46.09",
+        "28",
+        "n=30",
+        "51.71",
+        "90",
+        "n=30"
+      ],
+      "caption": "**Strength by curing age.** strength by age. Bars show the group mean with error bars (± 1 SD); n = 29 to 30 per group (shown under the labels). one-way ANOVA: F(2, 86) = 7.696, p < 0.001, eta-squared = 0.1518.",
+      "draw": {
+        "value_labels": [
+          "42.8",
+          "46.09",
+          "51.71"
+        ]
+      },
+      "canvas_mm": [
+        90,
+        72
+      ],
+      "png_dpi": null,
+      "missing_glyphs": [],
+      "analysis_id": "q2"
+    },
+    "q3": {
+      "chart": "scatter",
+      "files": {
+        "svg": "q3.svg",
+        "data": "q3_data.csv"
+      },
+      "texts": [
+        "Correlations with strength",
+        "strength",
+        "cement",
+        "30",
+        "40",
+        "50",
+        "60",
+        "200",
+        "300",
+        "400",
+        "500",
+        "Pearson r = 0.7075, p < 0.001",
+        "Spearman rho = 0.672, p < 0.001",
+        "OLS: y = 25.86 + 0.05865·x, R² = 0.5006",
+        "n = 89"
+      ],
+      "caption": "**Correlations with strength.** strength by cement. Points are individual observations; the dashed line is the ordinary least-squares fit (y = 25.86 + 0.05865·x, R² = 0.5006). n = 89 observations.",
+      "draw": {
+        "annotation": [
+          "Pearson r = 0.7075, p < 0.001",
+          "Spearman rho = 0.672, p < 0.001",
+          "OLS: y = 25.86 + 0.05865·x, R² = 0.5006",
+          "n = 89"
+        ]
+      },
+      "canvas_mm": [
+        90,
+        72
+      ],
+      "png_dpi": null,
+      "missing_glyphs": [],
+      "analysis_id": "q3"
+    },
+    "q4": {
+      "chart": "scatter",
+      "files": {
+        "svg": "q4.svg",
+        "data": "q4_data.csv"
+      },
+      "texts": [
+        "Predicting strength from cement and age",
+        "Scatter shows the outcome vs the first predictor (cement); the model also includes age",
+        "strength",
+        "cement",
+        "30",
+        "40",
+        "50",
+        "60",
+        "200",
+        "300",
+        "400",
+        "500",
+        "OLS: R² = 0.6467, adj R² = 0.6385, F = 78.71, p < 0.001",
+        "n = 89"
+      ],
+      "caption": "**Predicting strength from cement and age.** strength by cement. Points are individual observations; the dashed line is the ordinary least-squares fit (y = 21.63 + 0.05846·x, R² = 0.6467). n = 89 observations. Scatter shows the outcome vs the first predictor (cement); the model also includes age.",
+      "draw": {
+        "annotation": [
+          "OLS: R² = 0.6467, adj R² = 0.6385, F = 78.71, p < 0.001",
+          "n = 89"
+        ]
+      },
+      "canvas_mm": [
+        90,
+        72
+      ],
+      "png_dpi": null,
+      "missing_glyphs": [],
+      "analysis_id": "q4"
+    },
+    "q6": {
+      "chart": "bar",
+      "files": {
+        "svg": "q6.svg",
+        "data": "q6_data.csv"
+      },
+      "texts": [
+        "Counts",
+        "n = 89 observations",
+        "Count",
+        "age",
+        "0",
+        "10",
+        "20",
+        "30",
+        "30",
+        "28",
+        "30",
+        "90",
+        "29",
+        "7"
+      ],
+      "caption": "**Counts.** Count by age. Bars show the group mean with error bars (no error bars);  (shown under the labels). n = 89 observations.",
+      "draw": {
+        "value_labels": [
+          "30",
+          "30",
+          "29"
+        ]
+      },
+      "canvas_mm": [
+        90,
+        72
+      ],
+      "png_dpi": null,
+      "missing_glyphs": [],
+      "analysis_id": "q6"
+    },
+    "q8": {
+      "chart": "bar",
+      "files": {
+        "svg": "q8.svg",
+        "data": "q8_data.csv"
+      },
+      "texts": [
+        "Control vs treatment",
+        "Welch two-sample t-test: t(23.05) = -3.495, p = 0.002, difference = -2.309 (95% CI -3.675 to -0.9425), Cohen's d = -1.203",
+        "value",
+        "grp",
+        "0",
+        "5",
+        "10",
+        "15",
+        "10.17",
+        "ctl",
+        "n=18",
+        "12.48",
+        "trt",
+        "n=17"
+      ],
+      "caption": "**Control vs treatment.** value by grp. Bars show the group mean with error bars (± 1 SD); n = 17 to 18 per group (shown under the labels). Welch two-sample t-test: t(23.05) = -3.495, p = 0.002, difference = -2.309 (95% CI -3.675 to -0.9425), Cohen's d = -1.203.",
+      "draw": {
+        "value_labels": [
+          "10.17",
+          "12.48"
+        ]
+      },
+      "canvas_mm": [
+        90,
+        72
+      ],
+      "png_dpi": null,
+      "missing_glyphs": [],
+      "analysis_id": "q8"
+    }
+  }
+}

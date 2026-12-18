@@ -1,12 +1,11 @@
 {
-  "case_id": "SYN-VIZ-01",
-  "question": "Does compressive strength differ across curing ages?",
+  "case_id": "SYN-ANALYSIS-01",
+  "question": "How does compressive strength vary with curing age and cement content?",
   "output_contract": {
+    "report": "analysis_report.md",
     "figure": "figure.svg",
-    "caption": "figure_caption.md",
-    "report": "figure_report.md",
     "stats": "stats.json",
     "code": "reproduce.sh",
-    "audit": "figure_audit.md"
+    "audit": "analysis_audit.md"
   }
 }

@@ -1,184 +1,446 @@
 {
-  "case_id": "SYN-VIZ-01",
+  "case_id": "SYN-ANALYSIS-01",
   "status": "ok",
-  "summary": "Does compressive strength differ across curing ages?; Is cement content associated with compressive strength? | figures: 2 | audit pass=29 warn=0 fail=0",
-  "figures": [
+  "summary": "How does compressive strength vary with curing age and cement content, and what predicts it?",
+  "title": "Synthetic concrete study",
+  "analyses": [
     {
-      "id": "fig1",
-      "question": "Does compressive strength differ across curing ages?",
-      "chart": "bar",
-      "intent": "comparison",
-      "files": {
-        "svg": "figure.svg",
-        "data": "figure_data.csv",
-        "caption": "figure_caption.md",
-        "stats": "stats.json"
-      },
-      "caption": "**Figure 1.** Compressive strength (MPa) by Curing age (days).\n\nBars show the mean with error bars (± 1 SD).\n\nn = 29 to 30 per group (shown under the axis labels).\n\none-way ANOVA: F(2, 86) = 7.7, p <0.001, η² = 0.15.\n\nPairwise Welch t-tests (holm-adjusted): 7 vs 28: p_adj = 0.162; 7 vs 90: p_adj = <0.001; 28 vs 90: p_adj = 0.034.\n\nNormality screen: skewness = -0.29, excess kurtosis = -0.81 (passed).\n\nData: `concrete.csv`; 89 of 91 rows used after logged data preparation (missing/duplicate/outlier rules are recorded in the cleaning log).\n\nSynthetic demo data; strengths are illustrative only.",
-      "rows_used": 89,
-      "key_results": {
-        "primary": {
-          "test": "anova",
-          "statistic": 7.696280047725766,
-          "p_value": 0.0008417276298878285
-        },
-        "groups": [
-          {
-            "x": "7",
-            "series": null,
-            "n": 29,
-            "mean": 42.79965517241379,
-            "sd": 8.767091260079457,
-            "median": 43.04,
-            "q1": 37.56,
-            "q3": 50.22
-          },
-          {
-            "x": "28",
-            "series": null,
-            "n": 30,
-            "mean": 46.09433333333333,
-            "sd": 9.113130989774131,
-            "median": 48.739999999999995,
-            "q1": 37.56,
-            "q3": 52.8775
-          },
-          {
-            "x": "90",
-            "series": null,
-            "n": 30,
-            "mean": 51.71333333333334,
-            "sd": 8.621442128079043,
-            "median": 51.235,
-            "q1": 46.162499999999994,
-            "q3": 58.855000000000004
-          }
-        ],
-        "pairwise": [
-          {
-            "group1": "7",
-            "group2": "28",
-            "p_value": 0.16240569822369655,
-            "p_adj": 0.16240569822369655
-          },
-          {
-            "group1": "7",
-            "group2": "90",
-            "p_value": 0.0002280992479063215,
-            "p_adj": 0.0006842977437189645
-          },
-          {
-            "group1": "28",
-            "group2": "90",
-            "p_value": 0.017192298686507852,
-            "p_adj": 0.034384597373015705
-          }
-        ]
-      }
+      "id": "q1",
+      "title": "Data overview",
+      "type": "descriptive",
+      "status": "ok"
     },
     {
-      "id": "fig2",
-      "question": "Is cement content associated with compressive strength?",
-      "chart": "scatter",
-      "intent": "correlation",
-      "files": {
-        "svg": "correlation.svg",
-        "data": "correlation_data.csv",
-        "caption": "correlation_caption.md",
-        "stats": "correlation_stats.json"
+      "id": "q2",
+      "title": "Strength by curing age",
+      "type": "group_comparison",
+      "status": "ok",
+      "n_used": 89,
+      "primary_test": {
+        "test": "anova",
+        "statistic": 7.696280047725766,
+        "p_value": 0.0008417276298878285
       },
-      "caption": "**Figure 2.** Relationship between Cement content (kg/m3) and Compressive strength (MPa).\n\nPoints are individual observations; the line is the ordinary least-squares fit (y = 25.9 + 0.059·x, R² = 0.5).\n\nn = 89 observations.\n\nPearson r = 0.71, p <0.001 (n = 89).\n\nSpearman ρ = 0.67, p <0.001.\n\nData: `concrete.csv`; 89 of 91 rows used after logged data preparation (missing/duplicate/outlier rules are recorded in the cleaning log).",
-      "rows_used": 89,
-      "key_results": {
-        "pearson": {
-          "r": 0.707526889097303,
-          "p_value": 9.10279561927727e-15,
-          "n": 89
+      "group_means": [
+        {
+          "group": "7",
+          "n": 29,
+          "mean": 42.79965517241379,
+          "sd": 8.767091260079457
         },
-        "spearman": {
-          "rho": 0.6719669047233974,
-          "p_value": 5.632030705038404e-13
+        {
+          "group": "28",
+          "n": 30,
+          "mean": 46.09433333333333,
+          "sd": 9.113130989774131
         },
-        "fit": {
-          "intercept": 25.86394591953365,
-          "slope": 0.05865206611636009,
-          "intercept_ci": [
-            21.163695272400766,
-            30.56419656666653
-          ],
-          "slope_ci": [
-            0.04616851094010298,
-            0.0711356212926172
-          ],
-          "r2": 0.5005942987957073,
-          "slope_p": 9.10279561927805e-15
+        {
+          "group": "90",
+          "n": 30,
+          "mean": 51.71333333333334,
+          "sd": 8.621442128079043
         }
-      }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "Correlations with strength",
+      "type": "correlation",
+      "status": "ok",
+      "pairs": [
+        {
+          "x": "cement",
+          "y": "strength",
+          "n": 89,
+          "r": 0.707526889097303,
+          "p_value": 9.10279561927727e-15
+        },
+        {
+          "x": "cement",
+          "y": "age",
+          "n": 89,
+          "r": 0.005911628965437885,
+          "p_value": 0.9561525907871152
+        },
+        {
+          "x": "strength",
+          "y": "age",
+          "n": 89,
+          "r": 0.3864162741582131,
+          "p_value": 0.00018380627537234896
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "Predicting strength from cement and age",
+      "type": "regression",
+      "status": "ok",
+      "n_used": 89,
+      "r2": 0.6467019586668337,
+      "adj_r2": 0.6384857251474577,
+      "f_p_value": 3.715975813334633e-20,
+      "coefficients": [
+        {
+          "name": "intercept",
+          "estimate": 21.62832227787952,
+          "se": 2.1228621663382174,
+          "t": 10.188283827765794,
+          "p_value": 1.8926191263631743e-16,
+          "ci95_low": 17.40821196228514,
+          "ci95_high": 25.8484325934739
+        },
+        {
+          "name": "cement",
+          "estimate": 0.058464742895883534,
+          "se": 0.0053133612478652,
+          "t": 11.003344242662491,
+          "p_value": 4.331099325167496e-18,
+          "ci95_low": 0.04790213032114754,
+          "ci95_high": 0.06902735547061953
+        },
+        {
+          "name": "age",
+          "estimate": 0.10231209951141454,
+          "se": 0.017155836298568455,
+          "t": 5.9636905908196285,
+          "p_value": 5.3170163700415106e-08,
+          "ci95_low": 0.06820742569685356,
+          "ci95_high": 0.13641677332597552
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "Age vs mix composition",
+      "type": "contingency",
+      "status": "ok",
+      "n_used": 89,
+      "chi_square": {
+        "test": "chi_square",
+        "valid": true,
+        "statistic": 1.5911930445033895,
+        "df": 2,
+        "p_value": 0.4513119369966019,
+        "cramers_v": 0.13371078316181514,
+        "n": 89.0,
+        "min_expected": 12.707865168539326,
+        "expected_small_warning": false
+      },
+      "fisher_exact": null
+    },
+    {
+      "id": "q6",
+      "title": "Counts",
+      "type": "frequency",
+      "status": "ok",
+      "tables": [
+        {
+          "column": "age",
+          "n": 89,
+          "categories": [
+            {
+              "value": "28",
+              "count": 30,
+              "proportion": 0.33707865168539325
+            },
+            {
+              "value": "90",
+              "count": 30,
+              "proportion": 0.33707865168539325
+            },
+            {
+              "value": "7",
+              "count": 29,
+              "proportion": 0.3258426966292135
+            }
+          ]
+        },
+        {
+          "column": "mix",
+          "n": 89,
+          "categories": [
+            {
+              "value": "A",
+              "count": 50,
+              "proportion": 0.5617977528089888
+            },
+            {
+              "value": "B",
+              "count": 39,
+              "proportion": 0.43820224719101125
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "Mean strength by age (SQL)",
+      "type": "sql",
+      "status": "ok",
+      "row_count": 3,
+      "columns": [
+        "age",
+        "mean_strength",
+        "n"
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "Control vs treatment",
+      "type": "group_comparison",
+      "status": "ok",
+      "n_used": 35,
+      "primary_test": {
+        "test": "welch_t",
+        "statistic": -3.495216109846242,
+        "p_value": 0.0019465127697623167
+      },
+      "group_means": [
+        {
+          "group": "ctl",
+          "n": 18,
+          "mean": 10.171111111111111,
+          "sd": 1.2109543581474653
+        },
+        {
+          "group": "trt",
+          "n": 17,
+          "mean": 12.48,
+          "sd": 2.4562980275202766
+        }
+      ]
     }
   ],
+  "datasets": [
+    {
+      "id": "concrete",
+      "table_id": "concrete.csv",
+      "source": "input/concrete.csv",
+      "columns": [
+        "cement",
+        "age",
+        "strength",
+        "mix",
+        "age_months"
+      ],
+      "rows_in": 91,
+      "rows_out": 89,
+      "rows_removed_total": 2,
+      "rename": {
+        "混合类型": "mix",
+        "Cement (kg/m3)": "cement",
+        "Curing age (days)": "age",
+        "Compressive strength (MPa)": "strength"
+      },
+      "sql": null
+    },
+    {
+      "id": "samples",
+      "table_id": "samples.csv",
+      "source": "input/samples.csv",
+      "columns": [
+        "id",
+        "grp",
+        "value"
+      ],
+      "rows_in": 40,
+      "rows_out": 35,
+      "rows_removed_total": 5,
+      "rename": {},
+      "sql": null
+    }
+  ],
+  "cleaning": {
+    "datasets": {
+      "concrete": {
+        "rows_in": 91,
+        "rows_out": 89,
+        "rows_removed_total": 2,
+        "steps": 5
+      },
+      "samples": {
+        "rows_in": 40,
+        "rows_out": 35,
+        "rows_removed_total": 5,
+        "steps": 2
+      }
+    }
+  },
+  "charts": {
+    "q1": {
+      "files": {
+        "svg": "q1.svg",
+        "data": "q1_data.csv"
+      },
+      "chart": "histogram"
+    },
+    "q2": {
+      "files": {
+        "svg": "q2.svg",
+        "data": "q2_data.csv"
+      },
+      "chart": "bar"
+    },
+    "q3": {
+      "files": {
+        "svg": "q3.svg",
+        "data": "q3_data.csv"
+      },
+      "chart": "scatter"
+    },
+    "q4": {
+      "files": {
+        "svg": "q4.svg",
+        "data": "q4_data.csv"
+      },
+      "chart": "scatter"
+    },
+    "q6": {
+      "files": {
+        "svg": "q6.svg",
+        "data": "q6_data.csv"
+      },
+      "chart": "bar"
+    },
+    "q8": {
+      "files": {
+        "svg": "q8.svg",
+        "data": "q8_data.csv"
+      },
+      "chart": "bar"
+    }
+  },
   "artifacts": {
-    "correlation.svg": {
-      "sha256": "f65e1e07589dbc6d6f86f2e005a9999c4e60ea47c83e9a1c6ecde707b503ee8b",
-      "bytes": 13904
+    "analysis_audit.md": {
+      "sha256": "93d6df2963f9c3aa4a02c11c3c3ed87e5b29c8366dea697a4e67f118092c56c7",
+      "bytes": 542
     },
-    "correlation_caption.md": {
-      "sha256": "ccdaf4947946f4d85998a88ed2bf6a10e183e5be3e2244db7febbeaf009c265b",
-      "bytes": 435
+    "analysis_plan.json": {
+      "sha256": "0cd504147ec66423c8af8ea3fac4d1d958fd660b5c0ee6e146cfe91ad69e2e42",
+      "bytes": 3142
     },
-    "correlation_data.csv": {
-      "sha256": "1b93c0dd58eb95297e7d0adf904876f2766acbb79fa72e46deb73da2ba2bde69",
-      "bytes": 1249
+    "analysis_report.md": {
+      "sha256": "7081870481fa91285ff68872c7b6646f4d8d19ff2477f1dcb854e107b73c8178",
+      "bytes": 12019
     },
-    "correlation_stats.json": {
-      "sha256": "6fa38f8a896c1f7949435a99f8eb1a98044aebe692bbfc82bd52697867fdb9ac",
-      "bytes": 11437
+    "analysis_results.json": {
+      "sha256": "3b3db93fa519d8dda4322708ee7438d808eef88710a75427a69a9a92cd3db12f",
+      "bytes": 35463
+    },
+    "charts_meta.json": {
+      "sha256": "9d86e6fe034bbc659448a3e0adfb409f6ff10331bc52895a7f11522c48829f86",
+      "bytes": 5605
+    },
+    "clean_concrete.csv": {
+      "sha256": "02084bebd4fee875ead7bd98b7315dbf6d507e52d2dd818cec5e9983609fb1be",
+      "bytes": 2871
+    },
+    "clean_samples.csv": {
+      "sha256": "0508babb5c9aef99b8040576f70b47a7483cea15c53e30e39adc9ae61aa526e2",
+      "bytes": 487
+    },
+    "cleaning_audit.json": {
+      "sha256": "9e15e00e05893322d2ff401d9b3c508aaae1ebdb2da6a0769ccfdc004ad948cb",
+      "bytes": 3867
+    },
+    "cleaning_impact.csv": {
+      "sha256": "6a692a100aee4c5643a2efd353b5157cbd0f75ab4da364e4b99af9efb57c0bd4",
+      "bytes": 698
     },
     "figure.svg": {
-      "sha256": "9c5deffd5ac4e2f22761938eaa21d908444a5cdde4a8c6041caa277695ca5139",
-      "bytes": 4790
-    },
-    "figure_audit.md": {
-      "sha256": "743e828985ae8567c03430bcb7413d3d371b6b235c143efecc96d907ded4eb44",
-      "bytes": 1102
-    },
-    "figure_caption.md": {
-      "sha256": "4ac2335b894909f540f7997fab26c596ae04e2829ae4475d660f297c8bd3e4f6",
-      "bytes": 1042
+      "sha256": "17febc0e432be4f2d1ab8270fda26ea416dfd5f7a2422be25180a3c212a0bddc",
+      "bytes": 4154
     },
     "figure_captions.md": {
-      "sha256": "4ac2335b894909f540f7997fab26c596ae04e2829ae4475d660f297c8bd3e4f6",
-      "bytes": 1042
+      "sha256": "23be9e17c1b7d6052855086d9e9cff78a420af39d9eaa4f6e0f73b1d39a9b06c",
+      "bytes": 1382
     },
-    "figure_data.csv": {
-      "sha256": "92e924720567319f5db881d05b5d5a7cb1421cda743397008be0609b871a347a",
-      "bytes": 224
+    "q1.svg": {
+      "sha256": "17febc0e432be4f2d1ab8270fda26ea416dfd5f7a2422be25180a3c212a0bddc",
+      "bytes": 4154
     },
-    "figure_plan.json": {
-      "sha256": "9683ccd636d12fae1d8d2e4c57d451ce698f383db0abe8fd69cc054f71ff5de5",
-      "bytes": 2625
+    "q1_data.csv": {
+      "sha256": "3074925e65bbb99ffdc82bb975cf580a6b3562f2043fe814ee2544610638f6b1",
+      "bytes": 418
     },
-    "figure_report.md": {
-      "sha256": "72a7d37b8a5aa46e34e52357d500e0ad5e7a452868844c711f7aa5cd9f6a4d8f",
-      "bytes": 6714
+    "q2.svg": {
+      "sha256": "ebcf66a25c5923888d480f39eed506459d489c0a7480c82eb72a9871cf7108ef",
+      "bytes": 4479
+    },
+    "q2_data.csv": {
+      "sha256": "2030ef5e5940d7526f893b1922f4ef89caa6a2b651a5a64215b90e39f2939a30",
+      "bytes": 210
+    },
+    "q3.svg": {
+      "sha256": "de34c88e5e3435b967feb3630b4b888606ba63b32981c75c6b2e4c9f0bca503e",
+      "bytes": 13592
+    },
+    "q3_data.csv": {
+      "sha256": "72474635610a7adce5ccd338b63a0ba2c500dac8146dd790e8da1eb809240c39",
+      "bytes": 1154
+    },
+    "q4.svg": {
+      "sha256": "c66effac8cf634c87d45e7ee409257c8a75f3a70f41814f4d050772f9ce90020",
+      "bytes": 13677
+    },
+    "q4_data.csv": {
+      "sha256": "72474635610a7adce5ccd338b63a0ba2c500dac8146dd790e8da1eb809240c39",
+      "bytes": 1154
+    },
+    "q6.svg": {
+      "sha256": "05cc4e2fe7eccd8c8225d49a95968ddfcbe1381314667e77102a5655ca91c03d",
+      "bytes": 3211
+    },
+    "q6_data.csv": {
+      "sha256": "ab4978f3d90f0966ce3712c180217af40cd8941fc7c7de9c621de6e8bc123d18",
+      "bytes": 57
+    },
+    "q8.svg": {
+      "sha256": "f1766eb4e0374cc17ac83bfd7182d528577eb96c56159a7194ebc2a4f4c9d614",
+      "bytes": 3919
+    },
+    "q8_data.csv": {
+      "sha256": "d05fc501dbf39c0f2d1b6f656173aa4ee6efd272fd2dbc5de26ce8a57cc7e8ba",
+      "bytes": 144
+    },
+    "report_claims.json": {
+      "sha256": "62e678e64ced8590609d184db984828b2095c74cceab98924ffa90750f9d2785",
+      "bytes": 8718
     },
     "reproduce.sh": {
-      "sha256": "d731003f96697249b5428ff5dfe5e03da01d8ba1895d16f84d20e3c02d576335",
-      "bytes": 957
+      "sha256": "aa7019da52b8ed850afece73454353b75e12a7ec2a6a2f22418952dbf7c661e6",
+      "bytes": 1006
+    },
+    "run_notes.json": {
+      "sha256": "207539f3d1e0099685390cf9880a37580919325218932f41be332c5a249f9cfe",
+      "bytes": 521
     },
     "stats.json": {
-      "sha256": "48faa22d8b70413360541baa073cf549971d173e5d28cdec5ccf2380fb10db0a",
-      "bytes": 5942
+      "sha256": "3b3db93fa519d8dda4322708ee7438d808eef88710a75427a69a9a92cd3db12f",
+      "bytes": 35463
+    },
+    "validation.json": {
+      "sha256": "ed4fefefb79645aae5570e0ce2d4804d827d4868cde3974ade2e44ca2acb2cfd",
+      "bytes": 6550
     }
   },
   "sources": {
-    "input_dir": "work/_example/input",
-    "task_md_sha256": "d5b54cbe4b8bb3e72e3c3f9518108ac3110c60c415af418e2e501b394599e4ce",
+    "input_dir": "input",
+    "task_md_sha256": "7b408ead73b647500acf481e35e6046e93469ff2ba750c154c67f7ac56764edc",
     "data_files": [
       {
         "name": "concrete.csv",
-        "path": "work/_example/input/concrete.csv",
+        "path": "input/concrete.csv",
         "bytes": 1668,
         "sha256": "03e5197f6f963929e8276a1d8919731e995100c867ba744d798eebd4d00eba95"
+      },
+      {
+        "name": "samples.csv",
+        "path": "input/samples.csv",
+        "bytes": 550,
+        "sha256": "a92a84b58096c910c585b3652bcbdd654abf6ffa3d6b87d7103f7e01e68f46c4"
       }
     ],
     "tables": [
@@ -191,42 +453,49 @@
           "Compressive strength (MPa)",
           "混合类型"
         ]
+      },
+      {
+        "id": "samples.csv",
+        "rows": 40,
+        "columns": [
+          "id",
+          "grp",
+          "value"
+        ]
       }
     ]
   },
   "quality": {
-    "audit": {
-      "pass": 29,
-      "warn": 0,
+    "validation": {
+      "pass": 44,
+      "warn": 1,
       "fail": 0
     },
-    "audit_passed": true,
-    "warnings": []
+    "validation_passed": true,
+    "fails": []
   },
   "uncertainty": [
-    "[fig1] 2 of 91 rows were excluded by logged preparation rules; see cleaning log",
-    "[fig2] 2 of 91 rows were excluded by logged preparation rules; see cleaning log"
+    "dataset 'concrete': 2 of 91 rows removed by logged cleaning rules; conclusions refer to 89 included rows",
+    "dataset 'samples': 5 of 40 rows removed by logged cleaning rules; conclusions refer to 35 included rows"
   ],
   "limitations": [
-    "Synthetic demo case (not an official/hidden case)."
+    "Synthetic demo data (not an official case); no causal claim.",
+    "'q3': pairwise-complete correlations; correlation does not imply causation",
+    "'q4': linear model (additive linear effects, independent observations, homoscedastic residuals); diagnostics limited to residual skew/max and VIF"
   ],
   "contract_missing": [],
   "change_log": [
     {
       "step": "discover_case",
-      "note": "1 data file(s), 1 table(s)"
+      "note": "2 data file(s), 2 table(s)"
     },
     {
-      "step": "compute_stats",
-      "note": "descriptive statistics, tests and fit recomputed from raw rows"
+      "step": "run_pipeline",
+      "note": "datasets=2, analyses=8, charts=6"
     },
     {
-      "step": "render_figure",
-      "note": "2 figure(s) drawn to SVG + PNG"
-    },
-    {
-      "step": "audit_figure",
-      "note": "pass=29 warn=0 fail=0"
+      "step": "validate_outputs",
+      "note": "pass=44 warn=1 fail=0"
     },
     {
       "step": "assemble_outputs",
@@ -234,32 +503,29 @@
     }
   ],
   "run": {
-    "skill": "research-data-visualization",
+    "skill": "multistep-data-analysis",
     "generator": "assemble_outputs.py",
     "python": "3.14.6",
     "deterministic": true,
     "reproduce": "bash /app/output/reproduce.sh"
   },
+  "report": "analysis_report.md",
   "figure": "figure.svg",
-  "caption": "figure_caption.md",
-  "report": "figure_report.md",
   "stats": "stats.json",
   "code": "reproduce.sh",
-  "audit": "figure_audit.md",
-  "output_contract": {
-    "figure": "figure.svg",
-    "caption": "figure_caption.md",
-    "report": "figure_report.md",
-    "stats": "stats.json",
-    "code": "reproduce.sh",
-    "audit": "figure_audit.md"
-  },
+  "audit": "analysis_audit.md",
   "output_contract_values": {
+    "report": "analysis_report.md",
     "figure": "figure.svg",
-    "caption": "figure_caption.md",
-    "report": "figure_report.md",
     "stats": "stats.json",
     "code": "reproduce.sh",
-    "audit": "figure_audit.md"
+    "audit": "analysis_audit.md"
+  },
+  "output_contract": {
+    "report": "analysis_report.md",
+    "figure": "figure.svg",
+    "stats": "stats.json",
+    "code": "reproduce.sh",
+    "audit": "analysis_audit.md"
   }
 }

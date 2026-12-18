@@ -1,40 +1,44 @@
 # Examples (synthetic, not official cases)
 
-`synthetic_case/` contains a self-made demo input, not one of the platform's fixed cases:
+`synthetic_case/` is a self-made demo input, not one of the platform's fixed cases:
 
-- `concrete.csv` — 91 rows × 4 columns: cement content, curing age (7/28/90 days), compressive strength
-  and a mix-type column with a CJK header (`混合类型`); one outcome value is missing and one exact
-  duplicate row is present so the cleaning log has something real to record.
-- `case.json` — `case_id = SYN-VIZ-01` and an `output_contract` mapping fields to expected file names.
-- `task.md` — the question ("compare compressive strength across curing ages") and caption requirement.
+- `concrete.csv` — 91 rows × 4 columns (cement content, curing age 7/28/90 days, compressive strength,
+  a mix-type column with a CJK header `混合类型`); one outcome is missing and one row is an exact duplicate.
+- `samples.csv` — 40 rows (id, grp, value) exported from the same synthetic SQLite table used in the
+  self-check, so the example stays text-only (no `.sqlite` binary in the package).
+- `case.json` — `case_id = SYN-ANALYSIS-01` and an `output_contract` mapping.
+- `task.md` — the analysis request.
 
-`example_output/` is the actual output of running the documented pipeline on that input (SVG-only run so
-that this package stays text-only; a normal run also emits 300 dpi PNG previews):
+`example_output/` is the actual output of running the documented pipeline on that input with
+`chart_png: false` (SVG-only run so the package stays text-only; a normal run also emits 300 dpi PNG
+previews):
 
 | file | what to look at |
 |---|---|
-| `figure.svg`, `correlation.svg` | vector figures (bar with mean ± SD, n, ANOVA/pairwise text; scatter with OLS line and r/R²) |
-| `figure_caption.md`, `correlation_caption.md`, `figure_captions.md` | standalone captions (number, variables, n, error definition, tests) |
-| `figure_data.csv`, `correlation_data.csv` | exactly the plotted values (group means/error bounds; scatter points) |
-| `stats.json` | group summaries, ANOVA, pairwise Holm-adjusted Welch tests, normality screen, OLS |
-| `figure_audit.md` | audit result: pass=29, warn=0, fail=0 |
-| `figure_report.md` | question, cleaning log, chart rationale, results tables, reproducibility, limits |
-| `figure_plan.json`, `reproduce.sh` | resolved spec and exact commands |
-| `result.json` | case_id + contract fields + artifacts/provenance/uncertainty |
+| `analysis_report.md` | report: summary bullets, data/rename table, cleaning log, methods + results tables, limitations |
+| `analysis_results.json` | machine-readable results for all 8 analyses (group stats/ANOVA, correlations, OLS, chi-square, frequencies, SQL rows, second-dataset Welch t) |
+| `cleaning_audit.json`, `cleaning_impact.csv` | transparent cleaning log: 91→89 (derive, 1 duplicate, 1 missing outcome), 40→35 (filter id≥5) |
+| `clean_concrete.csv`, `clean_samples.csv` | cleaned rows the statistics were computed from |
+| `report_claims.json` | every reported number/table row with its results path + formatter |
+| `q1.svg` (histogram), `q2.svg` (mean±SD bars, ANOVA subtitle), `q3.svg`/`q4.svg` (scatter + OLS line + annotations), `q6.svg`, `q8.svg` | auto-generated figures |
+| `figure_captions.md`, `analysis_audit.md`, `validation.json` | captions, human-readable audit, machine audit (pass=52, fail=0) |
+| `analysis_plan.json`, `reproduce.sh` | the exact plan and commands |
+| `result.json` | case_id + contract fields + analyses summary + artifacts/provenance/uncertainty |
+
+Key results shown: strength by age 42.8 / 46.09 / 51.71 MPa (n = 29/30/30), one-way ANOVA
+F(2, 86) = 7.696, p < 0.001, η² = 0.1518, pairwise Welch + Holm; Pearson r = 0.7075 for cement vs
+strength (n = 89); OLS R² = 0.6467, adjusted R² = 0.6385, F = 78.71 (n = 89); chi-square age×mix
+χ²(2) = 1.591, p = 0.451; SQL returns mean strength per age; ctl vs trt Welch t(23.05) = −3.495,
+p = 0.002. No platform score is claimed.
 
 Reproduce from the package root:
 
 ```bash
-python3 scripts/discover_case.py --input examples/synthetic_case --work /tmp/viz-example
-python3 scripts/profile_data.py --work /tmp/viz-example
-# copy examples/example_output/figure_plan.json to /tmp/viz-example/figure_spec.json
-python3 scripts/compute_stats.py --work /tmp/viz-example
-python3 scripts/render_figure.py --work /tmp/viz-example
-python3 scripts/audit_figure.py --work /tmp/viz-example
-python3 scripts/assemble_outputs.py --input examples/synthetic_case --work /tmp/viz-example --output /tmp/viz-example-out
+python3 scripts/discover_case.py --input examples/synthetic_case --work /tmp/analysis-example
+python3 scripts/profile_data.py --work /tmp/analysis-example
+cp examples/example_output/analysis_plan.json /tmp/analysis-example/analysis_plan.json
+python3 scripts/run_pipeline.py --input examples/synthetic_case --work /tmp/analysis-example
+python3 scripts/validate_outputs.py --work /tmp/analysis-example
+python3 scripts/assemble_outputs.py --input examples/synthetic_case --work /tmp/analysis-example --output /tmp/analysis-example-out
+python3 scripts/validate_outputs.py --work /tmp/analysis-example --output /tmp/analysis-example-out
 ```
-
-The two example figures answer: (1) "Does compressive strength differ across curing ages?" —
-means 42.8/46.1/51.7 MPa, n = 29/30/30, one-way ANOVA F(2, 86) = 7.70, p < 0.001; (2) "Is cement
-content associated with compressive strength?" — Pearson r = 0.71, p < 0.001, OLS R² = 0.50 (n = 89).
-No platform score is claimed.

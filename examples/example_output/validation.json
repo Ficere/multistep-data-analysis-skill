@@ -1,0 +1,234 @@
+{
+  "passed": true,
+  "pass": 44,
+  "warn": 1,
+  "fail": 0,
+  "checks": [
+    {
+      "code": "report_claims",
+      "level": "pass",
+      "message": "all 43 report claims re-derived from results and present in the report"
+    },
+    {
+      "code": "report_placeholders",
+      "level": "pass",
+      "message": "no unresolved placeholders in the report"
+    },
+    {
+      "code": "summary_section",
+      "level": "pass",
+      "message": "report contains section '## 1. Summary'"
+    },
+    {
+      "code": "data_section",
+      "level": "pass",
+      "message": "report contains section '## 2. Data'"
+    },
+    {
+      "code": "cleaning_section",
+      "level": "pass",
+      "message": "report contains section '## 3. Cleaning'"
+    },
+    {
+      "code": "methods_section",
+      "level": "pass",
+      "message": "report contains section '## 4. Methods'"
+    },
+    {
+      "code": "figures_section",
+      "level": "pass",
+      "message": "report contains section '## 5. Figures'"
+    },
+    {
+      "code": "repro_section",
+      "level": "pass",
+      "message": "report contains section '## 6. Reproducibility'"
+    },
+    {
+      "code": "limits_section",
+      "level": "pass",
+      "message": "report contains section '## 7. Limitations'"
+    },
+    {
+      "code": "analysis_q1_in_report",
+      "level": "pass",
+      "message": "analysis 'q1' (Data overview) appears in the report"
+    },
+    {
+      "code": "analysis_q2_in_report",
+      "level": "pass",
+      "message": "analysis 'q2' (Strength by curing age) appears in the report"
+    },
+    {
+      "code": "analysis_q3_in_report",
+      "level": "pass",
+      "message": "analysis 'q3' (Correlations with strength) appears in the report"
+    },
+    {
+      "code": "analysis_q4_in_report",
+      "level": "pass",
+      "message": "analysis 'q4' (Predicting strength from cement and age) appears in the report"
+    },
+    {
+      "code": "analysis_q5_in_report",
+      "level": "pass",
+      "message": "analysis 'q5' (Age vs mix composition) appears in the report"
+    },
+    {
+      "code": "analysis_q6_in_report",
+      "level": "pass",
+      "message": "analysis 'q6' (Counts) appears in the report"
+    },
+    {
+      "code": "analysis_q7_in_report",
+      "level": "pass",
+      "message": "analysis 'q7' (Mean strength by age (SQL)) appears in the report"
+    },
+    {
+      "code": "analysis_q8_in_report",
+      "level": "pass",
+      "message": "analysis 'q8' (Control vs treatment) appears in the report"
+    },
+    {
+      "code": "plan_coverage",
+      "level": "pass",
+      "message": "all 8 planned analyses have results"
+    },
+    {
+      "code": "cleaning_audit_consistency",
+      "level": "pass",
+      "message": "cleaning_audit.json matches analysis_results.json for every dataset"
+    },
+    {
+      "code": "cleaning_impact_rows",
+      "level": "pass",
+      "message": "cleaning_impact.csv has 7 step rows matching the cleaning logs"
+    },
+    {
+      "code": "cleaning_reconciles_concrete",
+      "level": "pass",
+      "message": "concrete: rows_in 91 - removed 2 = rows_out 89"
+    },
+    {
+      "code": "cleaned_rows_concrete",
+      "level": "pass",
+      "message": "concrete: cleaned CSV has 89 rows = results rows_out"
+    },
+    {
+      "code": "cleaning_logged_concrete",
+      "level": "pass",
+      "message": "concrete: 5 cleaning step(s) logged with row impact"
+    },
+    {
+      "code": "cleaning_reconciles_samples",
+      "level": "pass",
+      "message": "samples: rows_in 40 - removed 5 = rows_out 35"
+    },
+    {
+      "code": "cleaned_rows_samples",
+      "level": "pass",
+      "message": "samples: cleaned CSV has 35 rows = results rows_out"
+    },
+    {
+      "code": "cleaning_logged_samples",
+      "level": "pass",
+      "message": "samples: 2 cleaning step(s) logged with row impact"
+    },
+    {
+      "code": "stats_q1",
+      "level": "pass",
+      "message": "descriptive statistics recomputed for 4 column(s)"
+    },
+    {
+      "code": "stats_q2",
+      "level": "pass",
+      "message": "group means/SD/n recomputed from cleaned rows; n_used=89; p-values in range"
+    },
+    {
+      "code": "stats_q3",
+      "level": "pass",
+      "message": "Pearson r and n recomputed from cleaned rows for 3 pair(s)"
+    },
+    {
+      "code": "stats_q4",
+      "level": "pass",
+      "message": "OLS coefficients/R²/n recomputed from cleaned rows (n=89, R²=0.6467)"
+    },
+    {
+      "code": "stats_q5",
+      "level": "pass",
+      "message": "contingency table counts recomputed from cleaned rows (n=89)"
+    },
+    {
+      "code": "stats_q6",
+      "level": "pass",
+      "message": "frequency counts recomputed for 2 column(s)"
+    },
+    {
+      "code": "stats_q7",
+      "level": "pass",
+      "message": "SQL returned 3 row(s); first 500 retained"
+    },
+    {
+      "code": "stats_q8",
+      "level": "pass",
+      "message": "group means/SD/n recomputed from cleaned rows; n_used=35; p-values in range"
+    },
+    {
+      "code": "chart_q1",
+      "level": "pass",
+      "message": "chart 'q1' (histogram) labels/labels/n/annotations match results"
+    },
+    {
+      "code": "chart_q2",
+      "level": "pass",
+      "message": "chart 'q2' (bar) labels/labels/n/annotations match results"
+    },
+    {
+      "code": "chart_q2_data",
+      "level": "pass",
+      "message": "chart data CSV has 3 rows matching results"
+    },
+    {
+      "code": "chart_q3",
+      "level": "pass",
+      "message": "chart 'q3' (scatter) labels/labels/n/annotations match results"
+    },
+    {
+      "code": "chart_q3_data",
+      "level": "pass",
+      "message": "chart data CSV has 89 rows matching results"
+    },
+    {
+      "code": "chart_q4",
+      "level": "pass",
+      "message": "chart 'q4' (scatter) labels/labels/n/annotations match results"
+    },
+    {
+      "code": "chart_q4_data",
+      "level": "pass",
+      "message": "chart data CSV has 89 rows matching results"
+    },
+    {
+      "code": "chart_q6",
+      "level": "pass",
+      "message": "chart 'q6' (bar) labels/labels/n/annotations match results"
+    },
+    {
+      "code": "chart_q8",
+      "level": "pass",
+      "message": "chart 'q8' (bar) labels/labels/n/annotations match results"
+    },
+    {
+      "code": "chart_q8_data",
+      "level": "pass",
+      "message": "chart data CSV has 2 rows matching results"
+    },
+    {
+      "code": "output_gate",
+      "level": "warn",
+      "message": "no result.json under /app/output yet (run assemble_outputs.py, then re-run validate_outputs.py --output /app/output)"
+    }
+  ],
+  "fails": []
+}

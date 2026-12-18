@@ -1,0 +1,8 @@
+dataset,step,rule,detail,rows_before,rows_after,removed,filled,flagged,examples
+concrete,1,derive,age_months = age / 30,91,91,0,,,[]
+concrete,2,duplicates,"drop_exact on ['cement', 'age', 'strength', 'mix'] keep=first",91,90,1,,,"[{'_row': 0, 'cement': 269.5, 'age': 7, 'strength': 42.02}]"
+concrete,3,missing,strength: drop_rows,90,89,1,,,[{'_row': 3}]
+concrete,4,missing_default,keep rows with missing values,89,89,0,,0,[]
+concrete,5,outliers,strength: no iqr outliers at k=3.0 (bounds -7.74..100.5),89,89,0,,0,[]
+samples,1,filter,id >= 5,40,35,5,,,"[{'_row': 0, 'id': 0}, {'_row': 1, 'id': 1}, {'_row': 2, 'id': 2}]"
+samples,2,missing_default,keep rows with missing values,35,35,0,,0,[]

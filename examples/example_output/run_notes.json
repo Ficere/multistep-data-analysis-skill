@@ -1,0 +1,32 @@
+{
+  "status": "ok",
+  "failed_analyses": [],
+  "charts": {
+    "q1": {
+      "svg": "q1.svg",
+      "data": "q1_data.csv"
+    },
+    "q2": {
+      "svg": "q2.svg",
+      "data": "q2_data.csv"
+    },
+    "q3": {
+      "svg": "q3.svg",
+      "data": "q3_data.csv"
+    },
+    "q4": {
+      "svg": "q4.svg",
+      "data": "q4_data.csv"
+    },
+    "q6": {
+      "svg": "q6.svg",
+      "data": "q6_data.csv"
+    },
+    "q8": {
+      "svg": "q8.svg",
+      "data": "q8_data.csv"
+    }
+  },
+  "n_analyses": 8,
+  "n_samples": 2
+}

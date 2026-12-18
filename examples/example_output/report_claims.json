@@ -1,0 +1,306 @@
+{
+  "claims": [
+    {
+      "id": "c1",
+      "text": "7: 42.8 (n=29), 28: 46.09 (n=30), 90: 51.71 (n=30)",
+      "source": "analyses.q2.result.groups",
+      "format": "group_means_text",
+      "note": ""
+    },
+    {
+      "id": "c2",
+      "text": "one-way ANOVA: F(2, 86) = 7.696, p < 0.001, eta-squared = 0.1518",
+      "source": "analyses.q2.result.tests.primary",
+      "format": "test_summary",
+      "note": ""
+    },
+    {
+      "id": "c3",
+      "text": "Pearson r = 0.7075, p < 0.001",
+      "source": "analyses.q3.result.pairs[0]",
+      "format": "corr_sentence",
+      "note": ""
+    },
+    {
+      "id": "c4",
+      "text": "Pearson r = 0.005912, p = 0.956",
+      "source": "analyses.q3.result.pairs[1]",
+      "format": "corr_sentence",
+      "note": ""
+    },
+    {
+      "id": "c5",
+      "text": "Pearson r = 0.3864, p < 0.001",
+      "source": "analyses.q3.result.pairs[2]",
+      "format": "corr_sentence",
+      "note": ""
+    },
+    {
+      "id": "c6",
+      "text": "R² = 0.6467",
+      "source": "analyses.q4.result.r2",
+      "format": "r2_text",
+      "note": ""
+    },
+    {
+      "id": "c7",
+      "text": "p < 0.001",
+      "source": "analyses.q4.result.f_p_value",
+      "format": "p",
+      "note": ""
+    },
+    {
+      "id": "c8",
+      "text": "chi2(2) = 1.591, p = 0.451",
+      "source": "analyses.q5.result.chi_square",
+      "format": "chi_text",
+      "note": ""
+    },
+    {
+      "id": "c9",
+      "text": "28: 30 (33.7%), 90: 30 (33.7%), 7: 29 (32.6%)",
+      "source": "analyses.q6.result.tables[0].categories",
+      "format": "freq_top",
+      "note": ""
+    },
+    {
+      "id": "c10",
+      "text": "A: 50 (56.2%), B: 39 (43.8%)",
+      "source": "analyses.q6.result.tables[1].categories",
+      "format": "freq_top",
+      "note": ""
+    },
+    {
+      "id": "c11",
+      "text": "ctl: 10.17 (n=18), trt: 12.48 (n=17)",
+      "source": "analyses.q8.result.groups",
+      "format": "group_means_text",
+      "note": ""
+    },
+    {
+      "id": "c12",
+      "text": "Welch two-sample t-test: t(23.05) = -3.495, p = 0.002, difference = -2.309 (95% CI -3.675 to -0.9425), Cohen's d = -1.203",
+      "source": "analyses.q8.result.tests.primary",
+      "format": "test_summary",
+      "note": ""
+    },
+    {
+      "id": "c13",
+      "text": "| concrete | concrete.csv | 91 | 89 | 2 | cement, age, strength, mix, age_months |",
+      "source": "datasets[0]",
+      "format": "dataset_row",
+      "note": ""
+    },
+    {
+      "id": "c14",
+      "text": "| samples | samples.csv | 40 | 35 | 5 | id, grp, value |",
+      "source": "datasets[1]",
+      "format": "dataset_row",
+      "note": ""
+    },
+    {
+      "id": "c15",
+      "text": "| derive | age_months = age / 30 | 91 | 91 | 0 |",
+      "source": "cleaning.concrete.steps[0]",
+      "format": "clean_step_row",
+      "note": ""
+    },
+    {
+      "id": "c16",
+      "text": "| duplicates | drop_exact on ['cement', 'age', 'strength', 'mix'] keep=first | 91 | 90 | 1 |",
+      "source": "cleaning.concrete.steps[1]",
+      "format": "clean_step_row",
+      "note": ""
+    },
+    {
+      "id": "c17",
+      "text": "| missing | strength: drop_rows | 90 | 89 | 1 |",
+      "source": "cleaning.concrete.steps[2]",
+      "format": "clean_step_row",
+      "note": ""
+    },
+    {
+      "id": "c18",
+      "text": "| missing_default | keep rows with missing values | 89 | 89 | 0 |",
+      "source": "cleaning.concrete.steps[3]",
+      "format": "clean_step_row",
+      "note": ""
+    },
+    {
+      "id": "c19",
+      "text": "| outliers | strength: no iqr outliers at k=3.0 (bounds -7.74..100.5) | 89 | 89 | 0 |",
+      "source": "cleaning.concrete.steps[4]",
+      "format": "clean_step_row",
+      "note": ""
+    },
+    {
+      "id": "c20",
+      "text": "| filter | id >= 5 | 40 | 35 | 5 |",
+      "source": "cleaning.samples.steps[0]",
+      "format": "clean_step_row",
+      "note": ""
+    },
+    {
+      "id": "c21",
+      "text": "| missing_default | keep rows with missing values | 35 | 35 | 0 |",
+      "source": "cleaning.samples.steps[1]",
+      "format": "clean_step_row",
+      "note": ""
+    },
+    {
+      "id": "c22",
+      "text": "| 7 | 29 | 42.8 | 8.767 | 43.04 | 37.56 | 50.22 | 26.18 | 55.95 |",
+      "source": "analyses.q2.result.groups[0]",
+      "format": "group_row",
+      "note": ""
+    },
+    {
+      "id": "c23",
+      "text": "| 28 | 30 | 46.09 | 9.113 | 48.74 | 37.56 | 52.88 | 26.22 | 61.02 |",
+      "source": "analyses.q2.result.groups[1]",
+      "format": "group_row",
+      "note": ""
+    },
+    {
+      "id": "c24",
+      "text": "| 90 | 30 | 51.71 | 8.621 | 51.23 | 46.16 | 58.86 | 30.87 | 64.47 |",
+      "source": "analyses.q2.result.groups[2]",
+      "format": "group_row",
+      "note": ""
+    },
+    {
+      "id": "c25",
+      "text": "one-way ANOVA: F(2, 86) = 7.696, p < 0.001, eta-squared = 0.1518",
+      "source": "analyses.q2.result.tests.primary",
+      "format": "test_summary",
+      "note": ""
+    },
+    {
+      "id": "c26",
+      "text": "7 vs 28: difference = -3.295, p = 0.162, adjusted p = 0.162",
+      "source": "analyses.q2.result.tests.pairwise[0]",
+      "format": "pairwise_sentence",
+      "note": ""
+    },
+    {
+      "id": "c27",
+      "text": "7 vs 90: difference = -8.914, p < 0.001, adjusted p < 0.001",
+      "source": "analyses.q2.result.tests.pairwise[1]",
+      "format": "pairwise_sentence",
+      "note": ""
+    },
+    {
+      "id": "c28",
+      "text": "28 vs 90: difference = -5.619, p = 0.017, adjusted p = 0.034",
+      "source": "analyses.q2.result.tests.pairwise[2]",
+      "format": "pairwise_sentence",
+      "note": ""
+    },
+    {
+      "id": "c29",
+      "text": "| cement | strength | 89 | 0.7075 | p < 0.001 | 0.672 | p < 0.001 |",
+      "source": "analyses.q3.result.pairs[0]",
+      "format": "corr_row",
+      "note": ""
+    },
+    {
+      "id": "c30",
+      "text": "| cement | age | 89 | 0.005912 | p = 0.956 | 0.006564 | p = 0.951 |",
+      "source": "analyses.q3.result.pairs[1]",
+      "format": "corr_row",
+      "note": ""
+    },
+    {
+      "id": "c31",
+      "text": "| strength | age | 89 | 0.3864 | p < 0.001 | 0.3793 | p < 0.001 |",
+      "source": "analyses.q3.result.pairs[2]",
+      "format": "corr_row",
+      "note": ""
+    },
+    {
+      "id": "c32",
+      "text": "| intercept | 21.63 | 2.123 | 10.19 | p < 0.001 | [17.41, 25.85] |",
+      "source": "analyses.q4.result.coefficients[0]",
+      "format": "coef_row",
+      "note": ""
+    },
+    {
+      "id": "c33",
+      "text": "| cement | 0.05846 | 0.005313 | 11 | p < 0.001 | [0.0479, 0.06903] |",
+      "source": "analyses.q4.result.coefficients[1]",
+      "format": "coef_row",
+      "note": ""
+    },
+    {
+      "id": "c34",
+      "text": "| age | 0.1023 | 0.01716 | 5.964 | p < 0.001 | [0.06821, 0.1364] |",
+      "source": "analyses.q4.result.coefficients[2]",
+      "format": "coef_row",
+      "note": ""
+    },
+    {
+      "id": "c35",
+      "text": "chi-square test of independence: chi2(2) = 1.591, p = 0.451, Cramer's V = 0.1337",
+      "source": "analyses.q5.result.chi_square",
+      "format": "test_summary",
+      "note": ""
+    },
+    {
+      "id": "c36",
+      "text": "| 28 | 30 | 33.7% |",
+      "source": "analyses.q6.result.tables[0].categories[0]",
+      "format": "freq_row",
+      "note": ""
+    },
+    {
+      "id": "c37",
+      "text": "| 90 | 30 | 33.7% |",
+      "source": "analyses.q6.result.tables[0].categories[1]",
+      "format": "freq_row",
+      "note": ""
+    },
+    {
+      "id": "c38",
+      "text": "| 7 | 29 | 32.6% |",
+      "source": "analyses.q6.result.tables[0].categories[2]",
+      "format": "freq_row",
+      "note": ""
+    },
+    {
+      "id": "c39",
+      "text": "| A | 50 | 56.2% |",
+      "source": "analyses.q6.result.tables[1].categories[0]",
+      "format": "freq_row",
+      "note": ""
+    },
+    {
+      "id": "c40",
+      "text": "| B | 39 | 43.8% |",
+      "source": "analyses.q6.result.tables[1].categories[1]",
+      "format": "freq_row",
+      "note": ""
+    },
+    {
+      "id": "c41",
+      "text": "| ctl | 18 | 10.17 | 1.211 | 10.24 | 9.442 | 11 | 8.02 | 12.41 |",
+      "source": "analyses.q8.result.groups[0]",
+      "format": "group_row",
+      "note": ""
+    },
+    {
+      "id": "c42",
+      "text": "| trt | 17 | 12.48 | 2.456 | 12.5 | 10.64 | 14.49 | 7.96 | 16.17 |",
+      "source": "analyses.q8.result.groups[1]",
+      "format": "group_row",
+      "note": ""
+    },
+    {
+      "id": "c43",
+      "text": "Welch two-sample t-test: t(23.05) = -3.495, p = 0.002, difference = -2.309 (95% CI -3.675 to -0.9425), Cohen's d = -1.203",
+      "source": "analyses.q8.result.tests.primary",
+      "format": "test_summary",
+      "note": ""
+    }
+  ],
+  "report": "analysis_report.md"
+}

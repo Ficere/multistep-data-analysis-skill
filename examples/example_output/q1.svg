@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="90.00mm" height="72.00mm" viewBox="0 0 255.12 204.09" role="img">
+<title>Data overview</title>
+<desc>**Data overview.** Count by strength. Histogram with 12 bins (bin width 3.191); n = 89 observations. n = 89; 12 bins, width 3.191.</desc>
+<rect x="0" y="0" width="255.12" height="204.09" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" stroke-linecap="butt" stroke-linejoin="miter" shape-rendering="geometricPrecision">
+<text x="8.00" y="13.00" font-size="8.96" fill="#1a1a1a" text-anchor="start" font-weight="700">Data overview</text>
+<text x="8.00" y="25.00" font-size="6.88" fill="#555555" text-anchor="start">n = 89; 12 bins, width 3.191</text>
+<text x="8.00" y="40.00" font-size="8.00" fill="#1a1a1a" text-anchor="start" font-weight="700">Count</text>
+<text x="142.56" y="198.09" font-size="8.00" fill="#1a1a1a" text-anchor="middle">strength</text>
+<line x1="40.00" y1="176.09" x2="245.12" y2="176.09" stroke="#e3e3e3" stroke-width="0.35"/>
+<line x1="40.00" y1="129.80" x2="245.12" y2="129.80" stroke="#e3e3e3" stroke-width="0.35"/>
+<line x1="40.00" y1="83.51" x2="245.12" y2="83.51" stroke="#e3e3e3" stroke-width="0.35"/>
+<line x1="37.50" y1="176.09" x2="40.00" y2="176.09" stroke="#333333" stroke-width="0.55"/>
+<text x="35.50" y="178.43" font-size="6.88" fill="#1a1a1a" text-anchor="end">0</text>
+<line x1="37.50" y1="129.80" x2="40.00" y2="129.80" stroke="#333333" stroke-width="0.55"/>
+<text x="35.50" y="132.14" font-size="6.88" fill="#1a1a1a" text-anchor="end">5</text>
+<line x1="37.50" y1="83.51" x2="40.00" y2="83.51" stroke="#333333" stroke-width="0.55"/>
+<text x="35.50" y="85.85" font-size="6.88" fill="#1a1a1a" text-anchor="end">10</text>
+<line x1="40.00" y1="176.09" x2="245.12" y2="176.09" stroke="#333333" stroke-width="0.60"/>
+<line x1="40.00" y1="45.00" x2="40.00" y2="176.09" stroke="#333333" stroke-width="0.60"/>
+<line x1="40.00" y1="45.00" x2="245.12" y2="45.00" stroke="#333333" stroke-width="0.00"/>
+<line x1="60.46" y1="176.09" x2="60.46" y2="178.59" stroke="#333333" stroke-width="0.55"/>
+<text x="60.46" y="185.38" font-size="6.88" fill="#1a1a1a" text-anchor="middle">30</text>
+<line x1="114.03" y1="176.09" x2="114.03" y2="178.59" stroke="#333333" stroke-width="0.55"/>
+<text x="114.03" y="185.38" font-size="6.88" fill="#1a1a1a" text-anchor="middle">40</text>
+<line x1="167.60" y1="176.09" x2="167.60" y2="178.59" stroke="#333333" stroke-width="0.55"/>
+<text x="167.60" y="185.38" font-size="6.88" fill="#1a1a1a" text-anchor="middle">50</text>
+<line x1="221.17" y1="176.09" x2="221.17" y2="178.59" stroke="#333333" stroke-width="0.55"/>
+<text x="221.17" y="185.38" font-size="6.88" fill="#1a1a1a" text-anchor="middle">60</text>
+<rect x="40.00" y="139.06" width="17.09" height="37.03" fill="#0072B2" stroke="#1a1a1a" stroke-width="0.35"/>
+<rect x="57.09" y="148.32" width="17.09" height="27.77" fill="#0072B2" stroke="#1a1a1a" stroke-width="0.35"/>
+<rect x="74.19" y="120.55" width="17.09" height="55.55" fill="#0072B2" stroke="#1a1a1a" stroke-width="0.35"/>
+<rect x="91.28" y="83.51" width="17.09" height="92.58" fill="#0072B2" stroke="#1a1a1a" stroke-width="0.35"/>
+<rect x="108.37" y="120.55" width="17.09" height="55.55" fill="#0072B2" stroke="#1a1a1a" stroke-width="0.35"/>
+<rect x="125.47" y="120.55" width="17.09" height="55.55" fill="#0072B2" stroke="#1a1a1a" stroke-width="0.35"/>
+<rect x="142.56" y="74.26" width="17.09" height="101.84" fill="#0072B2" stroke="#1a1a1a" stroke-width="0.35"/>
+<rect x="159.65" y="74.26" width="17.09" height="101.84" fill="#0072B2" stroke="#1a1a1a" stroke-width="0.35"/>
+<rect x="176.75" y="65.00" width="17.09" height="111.10" fill="#0072B2" stroke="#1a1a1a" stroke-width="0.35"/>
+<rect x="193.84" y="92.77" width="17.09" height="83.32" fill="#0072B2" stroke="#1a1a1a" stroke-width="0.35"/>
+<rect x="210.93" y="111.29" width="17.09" height="64.81" fill="#0072B2" stroke="#1a1a1a" stroke-width="0.35"/>
+<rect x="228.02" y="139.06" width="17.09" height="37.03" fill="#0072B2" stroke="#1a1a1a" stroke-width="0.35"/>
+</g></svg>

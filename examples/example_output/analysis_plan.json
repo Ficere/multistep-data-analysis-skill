@@ -1,0 +1,153 @@
+{
+  "datasets": [
+    {
+      "id": "concrete",
+      "table": "concrete.csv",
+      "rename": {
+        "混合类型": "mix",
+        "Cement (kg/m3)": "cement",
+        "Curing age (days)": "age",
+        "Compressive strength (MPa)": "strength"
+      }
+    },
+    {
+      "id": "samples",
+      "table": "samples.csv"
+    }
+  ],
+  "cleaning": {
+    "concrete": {
+      "missing": [
+        {
+          "column": "strength",
+          "action": "drop_rows"
+        }
+      ],
+      "missing_default": "keep",
+      "duplicates": [
+        {
+          "action": "drop_exact",
+          "keys": [
+            "cement",
+            "age",
+            "strength",
+            "mix"
+          ],
+          "keep": "first"
+        }
+      ],
+      "outliers": [
+        {
+          "column": "strength",
+          "method": "iqr",
+          "k": 3.0,
+          "action": "flag"
+        }
+      ],
+      "derive": [
+        {
+          "name": "age_months",
+          "expr": "age / 30"
+        }
+      ]
+    },
+    "samples": {
+      "filters": [
+        {
+          "column": "id",
+          "op": ">=",
+          "value": 5
+        }
+      ]
+    }
+  },
+  "analyses": [
+    {
+      "id": "q1",
+      "type": "descriptive",
+      "data": "concrete",
+      "columns": [
+        "cement",
+        "age",
+        "strength",
+        "mix"
+      ],
+      "title": "Data overview",
+      "chart": "histogram",
+      "hist_column": "strength",
+      "bins": 12
+    },
+    {
+      "id": "q2",
+      "type": "group_comparison",
+      "data": "concrete",
+      "outcome": "strength",
+      "group": "age",
+      "title": "Strength by curing age"
+    },
+    {
+      "id": "q3",
+      "type": "correlation",
+      "data": "concrete",
+      "columns": [
+        "cement",
+        "strength",
+        "age"
+      ],
+      "title": "Correlations with strength"
+    },
+    {
+      "id": "q4",
+      "type": "regression",
+      "data": "concrete",
+      "outcome": "strength",
+      "predictors": [
+        "cement",
+        "age"
+      ],
+      "title": "Predicting strength from cement and age"
+    },
+    {
+      "id": "q5",
+      "type": "contingency",
+      "data": "concrete",
+      "row": "age",
+      "col": "mix",
+      "title": "Age vs mix composition"
+    },
+    {
+      "id": "q6",
+      "type": "frequency",
+      "data": "concrete",
+      "columns": [
+        "age",
+        "mix"
+      ],
+      "title": "Counts"
+    },
+    {
+      "id": "q7",
+      "type": "sql",
+      "data": "concrete",
+      "sql": "SELECT age, AVG(strength) AS mean_strength, COUNT(*) AS n FROM concrete GROUP BY age ORDER BY age",
+      "title": "Mean strength by age (SQL)"
+    },
+    {
+      "id": "q8",
+      "type": "group_comparison",
+      "data": "samples",
+      "outcome": "value",
+      "group": "grp",
+      "title": "Control vs treatment"
+    }
+  ],
+  "report": {
+    "title": "Synthetic concrete study",
+    "summary": "How does compressive strength vary with curing age and cement content, and what predicts it?",
+    "limitations": [
+      "Synthetic demo data (not an official case); no causal claim."
+    ]
+  },
+  "figures": "auto",
+  "chart_png": false
+}

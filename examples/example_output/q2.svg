@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="90.00mm" height="72.00mm" viewBox="0 0 255.12 204.09" role="img">
+<title>Strength by curing age</title>
+<desc>**Strength by curing age.** strength by age. Bars show the group mean with error bars (± 1 SD); n = 29 to 30 per group (shown under the labels). one-way ANOVA: F(2, 86) = 7.696, p &lt; 0.001, eta-squared = 0.1518.</desc>
+<rect x="0" y="0" width="255.12" height="204.09" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" stroke-linecap="butt" stroke-linejoin="miter" shape-rendering="geometricPrecision">
+<text x="8.00" y="13.00" font-size="8.96" fill="#1a1a1a" text-anchor="start" font-weight="700">Strength by curing age</text>
+<text x="8.00" y="25.00" font-size="6.88" fill="#555555" text-anchor="start">one-way ANOVA: F(2, 86) = 7.696, p &lt; 0.001, eta-squared = 0.1518</text>
+<text x="8.00" y="40.00" font-size="8.00" fill="#1a1a1a" text-anchor="start" font-weight="700">strength</text>
+<text x="142.56" y="198.09" font-size="8.00" fill="#1a1a1a" text-anchor="middle">age</text>
+<line x1="40.00" y1="176.09" x2="245.12" y2="176.09" stroke="#e3e3e3" stroke-width="0.35"/>
+<line x1="40.00" y1="140.48" x2="245.12" y2="140.48" stroke="#e3e3e3" stroke-width="0.35"/>
+<line x1="40.00" y1="104.86" x2="245.12" y2="104.86" stroke="#e3e3e3" stroke-width="0.35"/>
+<line x1="40.00" y1="69.24" x2="245.12" y2="69.24" stroke="#e3e3e3" stroke-width="0.35"/>
+<line x1="37.50" y1="176.09" x2="40.00" y2="176.09" stroke="#333333" stroke-width="0.55"/>
+<text x="35.50" y="178.43" font-size="6.88" fill="#1a1a1a" text-anchor="end">0</text>
+<line x1="37.50" y1="140.48" x2="40.00" y2="140.48" stroke="#333333" stroke-width="0.55"/>
+<text x="35.50" y="142.81" font-size="6.88" fill="#1a1a1a" text-anchor="end">20</text>
+<line x1="37.50" y1="104.86" x2="40.00" y2="104.86" stroke="#333333" stroke-width="0.55"/>
+<text x="35.50" y="107.19" font-size="6.88" fill="#1a1a1a" text-anchor="end">40</text>
+<line x1="37.50" y1="69.24" x2="40.00" y2="69.24" stroke="#333333" stroke-width="0.55"/>
+<text x="35.50" y="71.58" font-size="6.88" fill="#1a1a1a" text-anchor="end">60</text>
+<line x1="40.00" y1="176.09" x2="245.12" y2="176.09" stroke="#333333" stroke-width="0.60"/>
+<line x1="40.00" y1="45.00" x2="40.00" y2="176.09" stroke="#333333" stroke-width="0.60"/>
+<line x1="40.00" y1="45.00" x2="245.12" y2="45.00" stroke="#333333" stroke-width="0.00"/>
+<rect x="53.67" y="99.87" width="41.02" height="76.22" fill="#0072B2" stroke="#1a1a1a" stroke-width="0.35"/>
+<line x1="74.19" y1="84.26" x2="74.19" y2="115.48" stroke="#1a1a1a" stroke-width="0.80"/>
+<line x1="71.19" y1="84.26" x2="77.19" y2="84.26" stroke="#1a1a1a" stroke-width="0.80"/>
+<line x1="71.19" y1="115.48" x2="77.19" y2="115.48" stroke="#1a1a1a" stroke-width="0.80"/>
+<text x="74.19" y="81.76" font-size="6.54" fill="#1a1a1a" text-anchor="middle">42.8</text>
+<text x="74.19" y="185.04" font-size="6.88" fill="#1a1a1a" text-anchor="middle">7</text>
+<text x="74.19" y="193.46" font-size="6.54" fill="#555555" text-anchor="middle">n=29</text>
+<rect x="122.05" y="94.00" width="41.02" height="82.09" fill="#0072B2" stroke="#1a1a1a" stroke-width="0.35"/>
+<line x1="142.56" y1="77.77" x2="142.56" y2="110.23" stroke="#1a1a1a" stroke-width="0.80"/>
+<line x1="139.56" y1="77.77" x2="145.56" y2="77.77" stroke="#1a1a1a" stroke-width="0.80"/>
+<line x1="139.56" y1="110.23" x2="145.56" y2="110.23" stroke="#1a1a1a" stroke-width="0.80"/>
+<text x="142.56" y="75.27" font-size="6.54" fill="#1a1a1a" text-anchor="middle">46.09</text>
+<text x="142.56" y="185.04" font-size="6.88" fill="#1a1a1a" text-anchor="middle">28</text>
+<text x="142.56" y="193.46" font-size="6.54" fill="#555555" text-anchor="middle">n=30</text>
+<rect x="190.42" y="83.99" width="41.02" height="92.10" fill="#0072B2" stroke="#1a1a1a" stroke-width="0.35"/>
+<line x1="210.93" y1="68.64" x2="210.93" y2="99.35" stroke="#1a1a1a" stroke-width="0.80"/>
+<line x1="207.93" y1="68.64" x2="213.93" y2="68.64" stroke="#1a1a1a" stroke-width="0.80"/>
+<line x1="207.93" y1="99.35" x2="213.93" y2="99.35" stroke="#1a1a1a" stroke-width="0.80"/>
+<text x="210.93" y="66.14" font-size="6.54" fill="#1a1a1a" text-anchor="middle">51.71</text>
+<text x="210.93" y="185.04" font-size="6.88" fill="#1a1a1a" text-anchor="middle">90</text>
+<text x="210.93" y="193.46" font-size="6.54" fill="#555555" text-anchor="middle">n=30</text>
+</g></svg>

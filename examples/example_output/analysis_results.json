@@ -1,0 +1,1346 @@
+{
+  "case_id": "SYN-ANALYSIS-01",
+  "title": "Synthetic concrete study",
+  "datasets": [
+    {
+      "id": "concrete",
+      "table_id": "concrete.csv",
+      "source": "input/concrete.csv",
+      "columns": [
+        "cement",
+        "age",
+        "strength",
+        "mix",
+        "age_months"
+      ],
+      "rows_in": 91,
+      "rows_out": 89,
+      "rows_removed_total": 2,
+      "rename": {
+        "混合类型": "mix",
+        "Cement (kg/m3)": "cement",
+        "Curing age (days)": "age",
+        "Compressive strength (MPa)": "strength"
+      },
+      "sql": null
+    },
+    {
+      "id": "samples",
+      "table_id": "samples.csv",
+      "source": "input/samples.csv",
+      "columns": [
+        "id",
+        "grp",
+        "value"
+      ],
+      "rows_in": 40,
+      "rows_out": 35,
+      "rows_removed_total": 5,
+      "rename": {},
+      "sql": null
+    }
+  ],
+  "cleaning": {
+    "concrete": {
+      "label": "concrete",
+      "rows_in": 91,
+      "rows_out": 89,
+      "rows_removed_total": 2,
+      "columns_out": [
+        "cement",
+        "age",
+        "strength",
+        "mix",
+        "age_months"
+      ],
+      "log_entries": 5,
+      "steps": [
+        {
+          "rule": "derive",
+          "detail": "age_months = age / 30",
+          "rows_before": 91,
+          "rows_after": 91,
+          "removed": 0,
+          "examples": [],
+          "failed_rows": 0
+        },
+        {
+          "rule": "duplicates",
+          "detail": "drop_exact on ['cement', 'age', 'strength', 'mix'] keep=first",
+          "rows_before": 91,
+          "rows_after": 90,
+          "removed": 1,
+          "examples": [
+            {
+              "_row": 0,
+              "cement": 269.5,
+              "age": 7,
+              "strength": 42.02
+            }
+          ]
+        },
+        {
+          "rule": "missing",
+          "detail": "strength: drop_rows",
+          "rows_before": 90,
+          "rows_after": 89,
+          "removed": 1,
+          "examples": [
+            {
+              "_row": 3
+            }
+          ]
+        },
+        {
+          "rule": "missing_default",
+          "detail": "keep rows with missing values",
+          "rows_before": 89,
+          "rows_after": 89,
+          "removed": 0,
+          "examples": [],
+          "flagged": 0
+        },
+        {
+          "rule": "outliers",
+          "detail": "strength: no iqr outliers at k=3.0 (bounds -7.74..100.5)",
+          "rows_before": 89,
+          "rows_after": 89,
+          "removed": 0,
+          "examples": [],
+          "flagged": 0,
+          "bounds": [
+            -7.739999999999995,
+            100.55
+          ]
+        }
+      ],
+      "table_id": "concrete.csv",
+      "rules": {
+        "missing": [
+          {
+            "column": "strength",
+            "action": "drop_rows"
+          }
+        ],
+        "missing_default": "keep",
+        "duplicates": [
+          {
+            "action": "drop_exact",
+            "keys": [
+              "cement",
+              "age",
+              "strength",
+              "mix"
+            ],
+            "keep": "first"
+          }
+        ],
+        "outliers": [
+          {
+            "column": "strength",
+            "method": "iqr",
+            "k": 3.0,
+            "action": "flag"
+          }
+        ],
+        "derive": [
+          {
+            "name": "age_months",
+            "expr": "age / 30"
+          }
+        ]
+      }
+    },
+    "samples": {
+      "label": "samples",
+      "rows_in": 40,
+      "rows_out": 35,
+      "rows_removed_total": 5,
+      "columns_out": [
+        "id",
+        "grp",
+        "value"
+      ],
+      "log_entries": 2,
+      "steps": [
+        {
+          "rule": "filter",
+          "detail": "id >= 5",
+          "rows_before": 40,
+          "rows_after": 35,
+          "removed": 5,
+          "examples": [
+            {
+              "_row": 0,
+              "id": 0
+            },
+            {
+              "_row": 1,
+              "id": 1
+            },
+            {
+              "_row": 2,
+              "id": 2
+            },
+            {
+              "_row": 3,
+              "id": 3
+            },
+            {
+              "_row": 4,
+              "id": 4
+            }
+          ]
+        },
+        {
+          "rule": "missing_default",
+          "detail": "keep rows with missing values",
+          "rows_before": 35,
+          "rows_after": 35,
+          "removed": 0,
+          "examples": [],
+          "flagged": 0
+        }
+      ],
+      "table_id": "samples.csv",
+      "rules": {
+        "filters": [
+          {
+            "column": "id",
+            "op": ">=",
+            "value": 5
+          }
+        ],
+        "missing_default": "keep",
+        "duplicates": []
+      }
+    }
+  },
+  "analyses": {
+    "q1": {
+      "id": "q1",
+      "type": "descriptive",
+      "title": "Data overview",
+      "data": "concrete",
+      "rows_in_dataset": 89,
+      "status": "ok",
+      "result": {
+        "columns": {
+          "cement": {
+            "type": "continuous",
+            "n": 89,
+            "n_missing": 0,
+            "mean": 358.91123595505616,
+            "sd": 114.42763536818829,
+            "sem": 12.129305090442037,
+            "median": 364.1,
+            "q1": 276.0,
+            "q3": 450.6,
+            "min": 149.0,
+            "max": 533.9,
+            "ci95_low": 334.8067908813758,
+            "ci95_high": 383.01568102873654,
+            "skewness": -0.31532062730138133,
+            "kurtosis_excess": -1.0595000858941477
+          },
+          "age": {
+            "type": "continuous",
+            "n": 89,
+            "n_missing": 0,
+            "mean": 42.056179775280896,
+            "sd": 35.43956428990377,
+            "sem": 3.75658630156471,
+            "median": 28.0,
+            "q1": 7.0,
+            "q3": 90.0,
+            "min": 7.0,
+            "max": 90.0,
+            "ci95_low": 34.590753891817805,
+            "ci95_high": 49.52160565874399,
+            "skewness": 0.4981592368150387,
+            "kurtosis_excess": -1.550651117160205
+          },
+          "strength": {
+            "type": "continuous",
+            "n": 89,
+            "n_missing": 0,
+            "mean": 46.91483146067416,
+            "sd": 9.48574158604275,
+            "sem": 1.005486597149348,
+            "median": 48.24,
+            "q1": 38.67,
+            "q3": 54.14,
+            "min": 26.18,
+            "max": 64.47,
+            "ci95_low": 44.916638136935696,
+            "ci95_high": 48.91302478441262,
+            "skewness": -0.28527864491092064,
+            "kurtosis_excess": -0.8136602196117746
+          },
+          "mix": {
+            "type": "categorical",
+            "n": 89,
+            "n_missing": 0,
+            "categories": [
+              {
+                "value": "A",
+                "count": 50,
+                "proportion": 0.5617977528089888
+              },
+              {
+                "value": "B",
+                "count": 39,
+                "proportion": 0.43820224719101125
+              }
+            ]
+          }
+        },
+        "rows_total": 89
+      }
+    },
+    "q2": {
+      "id": "q2",
+      "type": "group_comparison",
+      "title": "Strength by curing age",
+      "data": "concrete",
+      "rows_in_dataset": 89,
+      "status": "ok",
+      "result": {
+        "outcome": "strength",
+        "group": "age",
+        "groups": [
+          {
+            "x": "7",
+            "n": 29,
+            "mean": 42.79965517241379,
+            "sd": 8.767091260079457,
+            "sem": 1.6280079763695308,
+            "median": 43.04,
+            "q1": 37.56,
+            "q3": 50.22,
+            "min": 26.18,
+            "max": 55.95,
+            "ci95_low": 39.46483200671882,
+            "ci95_high": 46.134478338108764,
+            "err_low": 34.03256391233434,
+            "err_high": 51.56674643249325
+          },
+          {
+            "x": "28",
+            "n": 30,
+            "mean": 46.09433333333333,
+            "sd": 9.113130989774131,
+            "sem": 1.6638224708662244,
+            "median": 48.739999999999995,
+            "q1": 37.56,
+            "q3": 52.8775,
+            "min": 26.22,
+            "max": 61.02,
+            "ci95_low": 42.69143429667126,
+            "ci95_high": 49.4972323699954,
+            "err_low": 36.981202343559204,
+            "err_high": 55.20746432310746
+          },
+          {
+            "x": "90",
+            "n": 30,
+            "mean": 51.71333333333334,
+            "sd": 8.621442128079043,
+            "sem": 1.5740527772580784,
+            "median": 51.235,
+            "q1": 46.162499999999994,
+            "q3": 58.855000000000004,
+            "min": 30.87,
+            "max": 64.47,
+            "ci95_low": 48.49403393500382,
+            "ci95_high": 54.932632731662856,
+            "err_low": 43.0918912052543,
+            "err_high": 60.33477546141238
+          }
+        ],
+        "tests": {
+          "primary": {
+            "test": "anova",
+            "valid": true,
+            "statistic": 7.696280047725766,
+            "df_between": 2,
+            "df_within": 86,
+            "p_value": 0.0008417276298878285,
+            "ss_between": 1202.0707225868543,
+            "ss_within": 6716.107099885058,
+            "eta_squared": 0.15181153411020384,
+            "group_means": [
+              42.79965517241379,
+              46.09433333333333,
+              51.71333333333334
+            ],
+            "group_ns": [
+              29,
+              30,
+              30
+            ]
+          },
+          "assumption_screening": {
+            "skewness": -0.28527864491092064,
+            "kurtosis_excess": -0.8136602196117746,
+            "n": 89,
+            "normal_screen_pass": true,
+            "note": "skewness/kurtosis screen only (|skew|<=1, |excess kurtosis|<=2); not a formal normality test"
+          },
+          "pairwise": [
+            {
+              "test": "welch_t",
+              "valid": true,
+              "statistic": -1.4153532121342967,
+              "df": 56.99898790222064,
+              "p_value": 0.16240569822369655,
+              "mean1": 42.79965517241379,
+              "mean2": 46.09433333333333,
+              "diff": -3.2946781609195384,
+              "se_diff": 2.3278133915076182,
+              "ci95_diff": [
+                -7.956045866896705,
+                1.3666895450576284
+              ],
+              "cohens_d": -0.36833366357945435,
+              "n1": 29,
+              "n2": 30,
+              "group1": "7",
+              "group2": "28",
+              "p_adj": 0.16240569822369655
+            },
+            {
+              "test": "welch_t",
+              "valid": true,
+              "statistic": -3.9362324214267743,
+              "df": 56.85072185858836,
+              "p_value": 0.0002280992479063215,
+              "mean1": 42.79965517241379,
+              "mean2": 51.71333333333334,
+              "diff": -8.913678160919545,
+              "se_diff": 2.2645202840152883,
+              "ci95_diff": [
+                -13.448559878674702,
+                -4.378796443164388
+              ],
+              "cohens_d": -1.0253510521840612,
+              "n1": 29,
+              "n2": 30,
+              "group1": "7",
+              "group2": "90",
+              "p_adj": 0.0006842977437189645
+            },
+            {
+              "test": "welch_t",
+              "valid": true,
+              "statistic": -2.4532797150963717,
+              "df": 57.822487629110285,
+              "p_value": 0.017192298686507852,
+              "mean1": 46.09433333333333,
+              "mean2": 51.71333333333334,
+              "diff": -5.619000000000007,
+              "se_diff": 2.2904033182287478,
+              "ci95_diff": [
+                -10.204040060535647,
+                -1.033959939464368
+              ],
+              "cohens_d": -0.6334340986771151,
+              "n1": 30,
+              "n2": 30,
+              "group1": "28",
+              "group2": "90",
+              "p_adj": 0.034384597373015705
+            }
+          ]
+        },
+        "alpha": 0.05,
+        "adjust": "holm",
+        "n_used": 89,
+        "n_total": 89,
+        "n_missing_or_non_numeric": 0
+      }
+    },
+    "q3": {
+      "id": "q3",
+      "type": "correlation",
+      "title": "Correlations with strength",
+      "data": "concrete",
+      "rows_in_dataset": 89,
+      "status": "ok",
+      "result": {
+        "columns": [
+          "cement",
+          "strength",
+          "age"
+        ],
+        "pairs": [
+          {
+            "x": "cement",
+            "y": "strength",
+            "n": 89,
+            "r": 0.707526889097303,
+            "p_value": 9.10279561927727e-15,
+            "rho": 0.6719669047233974,
+            "rho_p": 5.632030705038404e-13,
+            "valid": true
+          },
+          {
+            "x": "cement",
+            "y": "age",
+            "n": 89,
+            "r": 0.005911628965437885,
+            "p_value": 0.9561525907871152,
+            "rho": 0.006563593123092905,
+            "rho_p": 0.9513224848463954,
+            "valid": true
+          },
+          {
+            "x": "strength",
+            "y": "age",
+            "n": 89,
+            "r": 0.3864162741582131,
+            "p_value": 0.00018380627537234896,
+            "rho": 0.3792709539312378,
+            "rho_p": 0.0002469520870223986,
+            "valid": true
+          }
+        ],
+        "n_rows": 89
+      }
+    },
+    "q4": {
+      "id": "q4",
+      "type": "regression",
+      "title": "Predicting strength from cement and age",
+      "data": "concrete",
+      "rows_in_dataset": 89,
+      "status": "ok",
+      "result": {
+        "outcome": "strength",
+        "predictors": [
+          "cement",
+          "age"
+        ],
+        "n_used": 89,
+        "n_total": 89,
+        "n_excluded": 0,
+        "r2": 0.6467019586668337,
+        "adj_r2": 0.6384857251474577,
+        "f_statistic": 78.71026999679921,
+        "f_p_value": 3.715975813334633e-20,
+        "df_model": 2,
+        "df_resid": 86,
+        "rmse": 5.703402407220319,
+        "coefficients": [
+          {
+            "name": "intercept",
+            "estimate": 21.62832227787952,
+            "se": 2.1228621663382174,
+            "t": 10.188283827765794,
+            "p_value": 1.8926191263631743e-16,
+            "ci95_low": 17.40821196228514,
+            "ci95_high": 25.8484325934739
+          },
+          {
+            "name": "cement",
+            "estimate": 0.058464742895883534,
+            "se": 0.0053133612478652,
+            "t": 11.003344242662491,
+            "p_value": 4.331099325167496e-18,
+            "ci95_low": 0.04790213032114754,
+            "ci95_high": 0.06902735547061953
+          },
+          {
+            "name": "age",
+            "estimate": 0.10231209951141454,
+            "se": 0.017155836298568455,
+            "t": 5.9636905908196285,
+            "p_value": 5.3170163700415106e-08,
+            "ci95_low": 0.06820742569685356,
+            "ci95_high": 0.13641677332597552
+          }
+        ],
+        "vif": [
+          1.1755,
+          2.0024
+        ],
+        "residual_skewness": -0.46641069110510286,
+        "residual_max_abs_std": 2.509810544806519,
+        "valid": true
+      }
+    },
+    "q5": {
+      "id": "q5",
+      "type": "contingency",
+      "title": "Age vs mix composition",
+      "data": "concrete",
+      "rows_in_dataset": 89,
+      "status": "ok",
+      "result": {
+        "row": "age",
+        "col": "mix",
+        "rows": [
+          "7",
+          "28",
+          "90"
+        ],
+        "cols": [
+          "A",
+          "B"
+        ],
+        "observed": [
+          [
+            19,
+            10
+          ],
+          [
+            16,
+            14
+          ],
+          [
+            15,
+            15
+          ]
+        ],
+        "row_percent": [
+          [
+            0.6551724137931034,
+            0.3448275862068966
+          ],
+          [
+            0.5333333333333333,
+            0.4666666666666667
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ],
+        "n_used": 89,
+        "chi_square": {
+          "test": "chi_square",
+          "valid": true,
+          "statistic": 1.5911930445033895,
+          "df": 2,
+          "p_value": 0.4513119369966019,
+          "cramers_v": 0.13371078316181514,
+          "n": 89.0,
+          "min_expected": 12.707865168539326,
+          "expected_small_warning": false
+        },
+        "fisher_exact": null
+      }
+    },
+    "q6": {
+      "id": "q6",
+      "type": "frequency",
+      "title": "Counts",
+      "data": "concrete",
+      "rows_in_dataset": 89,
+      "status": "ok",
+      "result": {
+        "tables": [
+          {
+            "column": "age",
+            "n": 89,
+            "n_missing": 0,
+            "categories": [
+              {
+                "value": "28",
+                "count": 30,
+                "proportion": 0.33707865168539325
+              },
+              {
+                "value": "90",
+                "count": 30,
+                "proportion": 0.33707865168539325
+              },
+              {
+                "value": "7",
+                "count": 29,
+                "proportion": 0.3258426966292135
+              }
+            ]
+          },
+          {
+            "column": "mix",
+            "n": 89,
+            "n_missing": 0,
+            "categories": [
+              {
+                "value": "A",
+                "count": 50,
+                "proportion": 0.5617977528089888
+              },
+              {
+                "value": "B",
+                "count": 39,
+                "proportion": 0.43820224719101125
+              }
+            ]
+          }
+        ],
+        "n_rows": 89
+      }
+    },
+    "q7": {
+      "id": "q7",
+      "type": "sql",
+      "title": "Mean strength by age (SQL)",
+      "data": "concrete",
+      "rows_in_dataset": 89,
+      "status": "ok",
+      "result": {
+        "sql": "SELECT age, AVG(strength) AS mean_strength, COUNT(*) AS n FROM concrete GROUP BY age ORDER BY age",
+        "columns": [
+          "age",
+          "mean_strength",
+          "n"
+        ],
+        "row_count": 3,
+        "rows": [
+          {
+            "age": 7,
+            "mean_strength": 42.79965517241379,
+            "n": 29
+          },
+          {
+            "age": 28,
+            "mean_strength": 46.09433333333333,
+            "n": 30
+          },
+          {
+            "age": 90,
+            "mean_strength": 51.71333333333334,
+            "n": 30
+          }
+        ],
+        "truncated": false
+      }
+    },
+    "q8": {
+      "id": "q8",
+      "type": "group_comparison",
+      "title": "Control vs treatment",
+      "data": "samples",
+      "rows_in_dataset": 35,
+      "status": "ok",
+      "result": {
+        "outcome": "value",
+        "group": "grp",
+        "groups": [
+          {
+            "x": "ctl",
+            "n": 18,
+            "mean": 10.171111111111111,
+            "sd": 1.2109543581474653,
+            "sem": 0.2854246794511586,
+            "median": 10.24,
+            "q1": 9.442499999999999,
+            "q3": 11.0025,
+            "min": 8.02,
+            "max": 12.41,
+            "ci95_low": 9.568917676106976,
+            "ci95_high": 10.773304546115247,
+            "err_low": 8.960156752963647,
+            "err_high": 11.382065469258576
+          },
+          {
+            "x": "trt",
+            "n": 17,
+            "mean": 12.48,
+            "sd": 2.4562980275202766,
+            "sem": 0.595739777380142,
+            "median": 12.5,
+            "q1": 10.64,
+            "q3": 14.49,
+            "min": 7.96,
+            "max": 16.17,
+            "ci95_low": 11.21708808897495,
+            "ci95_high": 13.74291191102505,
+            "err_low": 10.023701972479724,
+            "err_high": 14.936298027520277
+          }
+        ],
+        "tests": {
+          "primary": {
+            "test": "welch_t",
+            "valid": true,
+            "statistic": -3.495216109846242,
+            "df": 23.045658294794773,
+            "p_value": 0.0019465127697623167,
+            "mean1": 10.171111111111111,
+            "mean2": 12.48,
+            "diff": -2.308888888888889,
+            "se_diff": 0.6605854448841103,
+            "ci95_diff": [
+              -3.675264202913506,
+              -0.9425135748642726
+            ],
+            "cohens_d": -1.2034757026488874,
+            "n1": 18,
+            "n2": 17
+          },
+          "assumption_screening": {
+            "skewness": 0.510924909254852,
+            "kurtosis_excess": -0.6097815115229248,
+            "n": 35,
+            "normal_screen_pass": true,
+            "note": "skewness/kurtosis screen only (|skew|<=1, |excess kurtosis|<=2); not a formal normality test",
+            "variance_ratio": 4.114400554820629
+          }
+        },
+        "alpha": 0.05,
+        "adjust": "holm",
+        "n_used": 35,
+        "n_total": 35,
+        "n_missing_or_non_numeric": 0
+      }
+    }
+  },
+  "analyses_order": [
+    "q1",
+    "q2",
+    "q3",
+    "q4",
+    "q5",
+    "q6",
+    "q7",
+    "q8"
+  ],
+  "generated": {
+    "schema": 1,
+    "engine": "run_pipeline.py"
+  },
+  "cleaned_files": {
+    "concrete": "clean_concrete.csv",
+    "samples": "clean_samples.csv"
+  },
+  "charts": {
+    "q1": {
+      "chart": "histogram",
+      "files": {
+        "svg": "q1.svg",
+        "data": "q1_data.csv"
+      },
+      "texts": [
+        "Data overview",
+        "n = 89; 12 bins, width 3.191",
+        "Count",
+        "strength",
+        "0",
+        "5",
+        "10",
+        "30",
+        "40",
+        "50",
+        "60"
+      ],
+      "caption": "**Data overview.** Count by strength. Histogram with 12 bins (bin width 3.191); n = 89 observations. n = 89; 12 bins, width 3.191.",
+      "draw": {},
+      "canvas_mm": [
+        90,
+        72
+      ],
+      "png_dpi": null,
+      "missing_glyphs": [],
+      "analysis_id": "q1"
+    },
+    "q2": {
+      "chart": "bar",
+      "files": {
+        "svg": "q2.svg",
+        "data": "q2_data.csv"
+      },
+      "texts": [
+        "Strength by curing age",
+        "one-way ANOVA: F(2, 86) = 7.696, p < 0.001, eta-squared = 0.1518",
+        "strength",
+        "age",
+        "0",
+        "20",
+        "40",
+        "60",
+        "42.8",
+        "7",
+        "n=29",
+        "46.09",
+        "28",
+        "n=30",
+        "51.71",
+        "90",
+        "n=30"
+      ],
+      "caption": "**Strength by curing age.** strength by age. Bars show the group mean with error bars (± 1 SD); n = 29 to 30 per group (shown under the labels). one-way ANOVA: F(2, 86) = 7.696, p < 0.001, eta-squared = 0.1518.",
+      "draw": {
+        "value_labels": [
+          "42.8",
+          "46.09",
+          "51.71"
+        ]
+      },
+      "canvas_mm": [
+        90,
+        72
+      ],
+      "png_dpi": null,
+      "missing_glyphs": [],
+      "analysis_id": "q2"
+    },
+    "q3": {
+      "chart": "scatter",
+      "files": {
+        "svg": "q3.svg",
+        "data": "q3_data.csv"
+      },
+      "texts": [
+        "Correlations with strength",
+        "strength",
+        "cement",
+        "30",
+        "40",
+        "50",
+        "60",
+        "200",
+        "300",
+        "400",
+        "500",
+        "Pearson r = 0.7075, p < 0.001",
+        "Spearman rho = 0.672, p < 0.001",
+        "OLS: y = 25.86 + 0.05865·x, R² = 0.5006",
+        "n = 89"
+      ],
+      "caption": "**Correlations with strength.** strength by cement. Points are individual observations; the dashed line is the ordinary least-squares fit (y = 25.86 + 0.05865·x, R² = 0.5006). n = 89 observations.",
+      "draw": {
+        "annotation": [
+          "Pearson r = 0.7075, p < 0.001",
+          "Spearman rho = 0.672, p < 0.001",
+          "OLS: y = 25.86 + 0.05865·x, R² = 0.5006",
+          "n = 89"
+        ]
+      },
+      "canvas_mm": [
+        90,
+        72
+      ],
+      "png_dpi": null,
+      "missing_glyphs": [],
+      "analysis_id": "q3"
+    },
+    "q4": {
+      "chart": "scatter",
+      "files": {
+        "svg": "q4.svg",
+        "data": "q4_data.csv"
+      },
+      "texts": [
+        "Predicting strength from cement and age",
+        "Scatter shows the outcome vs the first predictor (cement); the model also includes age",
+        "strength",
+        "cement",
+        "30",
+        "40",
+        "50",
+        "60",
+        "200",
+        "300",
+        "400",
+        "500",
+        "OLS: R² = 0.6467, adj R² = 0.6385, F = 78.71, p < 0.001",
+        "n = 89"
+      ],
+      "caption": "**Predicting strength from cement and age.** strength by cement. Points are individual observations; the dashed line is the ordinary least-squares fit (y = 21.63 + 0.05846·x, R² = 0.6467). n = 89 observations. Scatter shows the outcome vs the first predictor (cement); the model also includes age.",
+      "draw": {
+        "annotation": [
+          "OLS: R² = 0.6467, adj R² = 0.6385, F = 78.71, p < 0.001",
+          "n = 89"
+        ]
+      },
+      "canvas_mm": [
+        90,
+        72
+      ],
+      "png_dpi": null,
+      "missing_glyphs": [],
+      "analysis_id": "q4"
+    },
+    "q6": {
+      "chart": "bar",
+      "files": {
+        "svg": "q6.svg",
+        "data": "q6_data.csv"
+      },
+      "texts": [
+        "Counts",
+        "n = 89 observations",
+        "Count",
+        "age",
+        "0",
+        "10",
+        "20",
+        "30",
+        "30",
+        "28",
+        "30",
+        "90",
+        "29",
+        "7"
+      ],
+      "caption": "**Counts.** Count by age. Bars show the group mean with error bars (no error bars);  (shown under the labels). n = 89 observations.",
+      "draw": {
+        "value_labels": [
+          "30",
+          "30",
+          "29"
+        ]
+      },
+      "canvas_mm": [
+        90,
+        72
+      ],
+      "png_dpi": null,
+      "missing_glyphs": [],
+      "analysis_id": "q6"
+    },
+    "q8": {
+      "chart": "bar",
+      "files": {
+        "svg": "q8.svg",
+        "data": "q8_data.csv"
+      },
+      "texts": [
+        "Control vs treatment",
+        "Welch two-sample t-test: t(23.05) = -3.495, p = 0.002, difference = -2.309 (95% CI -3.675 to -0.9425), Cohen's d = -1.203",
+        "value",
+        "grp",
+        "0",
+        "5",
+        "10",
+        "15",
+        "10.17",
+        "ctl",
+        "n=18",
+        "12.48",
+        "trt",
+        "n=17"
+      ],
+      "caption": "**Control vs treatment.** value by grp. Bars show the group mean with error bars (± 1 SD); n = 17 to 18 per group (shown under the labels). Welch two-sample t-test: t(23.05) = -3.495, p = 0.002, difference = -2.309 (95% CI -3.675 to -0.9425), Cohen's d = -1.203.",
+      "draw": {
+        "value_labels": [
+          "10.17",
+          "12.48"
+        ]
+      },
+      "canvas_mm": [
+        90,
+        72
+      ],
+      "png_dpi": null,
+      "missing_glyphs": [],
+      "analysis_id": "q8"
+    }
+  },
+  "report_claims": [
+    {
+      "id": "c1",
+      "text": "7: 42.8 (n=29), 28: 46.09 (n=30), 90: 51.71 (n=30)",
+      "source": "analyses.q2.result.groups",
+      "format": "group_means_text",
+      "note": ""
+    },
+    {
+      "id": "c2",
+      "text": "one-way ANOVA: F(2, 86) = 7.696, p < 0.001, eta-squared = 0.1518",
+      "source": "analyses.q2.result.tests.primary",
+      "format": "test_summary",
+      "note": ""
+    },
+    {
+      "id": "c3",
+      "text": "Pearson r = 0.7075, p < 0.001",
+      "source": "analyses.q3.result.pairs[0]",
+      "format": "corr_sentence",
+      "note": ""
+    },
+    {
+      "id": "c4",
+      "text": "Pearson r = 0.005912, p = 0.956",
+      "source": "analyses.q3.result.pairs[1]",
+      "format": "corr_sentence",
+      "note": ""
+    },
+    {
+      "id": "c5",
+      "text": "Pearson r = 0.3864, p < 0.001",
+      "source": "analyses.q3.result.pairs[2]",
+      "format": "corr_sentence",
+      "note": ""
+    },
+    {
+      "id": "c6",
+      "text": "R² = 0.6467",
+      "source": "analyses.q4.result.r2",
+      "format": "r2_text",
+      "note": ""
+    },
+    {
+      "id": "c7",
+      "text": "p < 0.001",
+      "source": "analyses.q4.result.f_p_value",
+      "format": "p",
+      "note": ""
+    },
+    {
+      "id": "c8",
+      "text": "chi2(2) = 1.591, p = 0.451",
+      "source": "analyses.q5.result.chi_square",
+      "format": "chi_text",
+      "note": ""
+    },
+    {
+      "id": "c9",
+      "text": "28: 30 (33.7%), 90: 30 (33.7%), 7: 29 (32.6%)",
+      "source": "analyses.q6.result.tables[0].categories",
+      "format": "freq_top",
+      "note": ""
+    },
+    {
+      "id": "c10",
+      "text": "A: 50 (56.2%), B: 39 (43.8%)",
+      "source": "analyses.q6.result.tables[1].categories",
+      "format": "freq_top",
+      "note": ""
+    },
+    {
+      "id": "c11",
+      "text": "ctl: 10.17 (n=18), trt: 12.48 (n=17)",
+      "source": "analyses.q8.result.groups",
+      "format": "group_means_text",
+      "note": ""
+    },
+    {
+      "id": "c12",
+      "text": "Welch two-sample t-test: t(23.05) = -3.495, p = 0.002, difference = -2.309 (95% CI -3.675 to -0.9425), Cohen's d = -1.203",
+      "source": "analyses.q8.result.tests.primary",
+      "format": "test_summary",
+      "note": ""
+    },
+    {
+      "id": "c13",
+      "text": "| concrete | concrete.csv | 91 | 89 | 2 | cement, age, strength, mix, age_months |",
+      "source": "datasets[0]",
+      "format": "dataset_row",
+      "note": ""
+    },
+    {
+      "id": "c14",
+      "text": "| samples | samples.csv | 40 | 35 | 5 | id, grp, value |",
+      "source": "datasets[1]",
+      "format": "dataset_row",
+      "note": ""
+    },
+    {
+      "id": "c15",
+      "text": "| derive | age_months = age / 30 | 91 | 91 | 0 |",
+      "source": "cleaning.concrete.steps[0]",
+      "format": "clean_step_row",
+      "note": ""
+    },
+    {
+      "id": "c16",
+      "text": "| duplicates | drop_exact on ['cement', 'age', 'strength', 'mix'] keep=first | 91 | 90 | 1 |",
+      "source": "cleaning.concrete.steps[1]",
+      "format": "clean_step_row",
+      "note": ""
+    },
+    {
+      "id": "c17",
+      "text": "| missing | strength: drop_rows | 90 | 89 | 1 |",
+      "source": "cleaning.concrete.steps[2]",
+      "format": "clean_step_row",
+      "note": ""
+    },
+    {
+      "id": "c18",
+      "text": "| missing_default | keep rows with missing values | 89 | 89 | 0 |",
+      "source": "cleaning.concrete.steps[3]",
+      "format": "clean_step_row",
+      "note": ""
+    },
+    {
+      "id": "c19",
+      "text": "| outliers | strength: no iqr outliers at k=3.0 (bounds -7.74..100.5) | 89 | 89 | 0 |",
+      "source": "cleaning.concrete.steps[4]",
+      "format": "clean_step_row",
+      "note": ""
+    },
+    {
+      "id": "c20",
+      "text": "| filter | id >= 5 | 40 | 35 | 5 |",
+      "source": "cleaning.samples.steps[0]",
+      "format": "clean_step_row",
+      "note": ""
+    },
+    {
+      "id": "c21",
+      "text": "| missing_default | keep rows with missing values | 35 | 35 | 0 |",
+      "source": "cleaning.samples.steps[1]",
+      "format": "clean_step_row",
+      "note": ""
+    },
+    {
+      "id": "c22",
+      "text": "| 7 | 29 | 42.8 | 8.767 | 43.04 | 37.56 | 50.22 | 26.18 | 55.95 |",
+      "source": "analyses.q2.result.groups[0]",
+      "format": "group_row",
+      "note": ""
+    },
+    {
+      "id": "c23",
+      "text": "| 28 | 30 | 46.09 | 9.113 | 48.74 | 37.56 | 52.88 | 26.22 | 61.02 |",
+      "source": "analyses.q2.result.groups[1]",
+      "format": "group_row",
+      "note": ""
+    },
+    {
+      "id": "c24",
+      "text": "| 90 | 30 | 51.71 | 8.621 | 51.23 | 46.16 | 58.86 | 30.87 | 64.47 |",
+      "source": "analyses.q2.result.groups[2]",
+      "format": "group_row",
+      "note": ""
+    },
+    {
+      "id": "c25",
+      "text": "one-way ANOVA: F(2, 86) = 7.696, p < 0.001, eta-squared = 0.1518",
+      "source": "analyses.q2.result.tests.primary",
+      "format": "test_summary",
+      "note": ""
+    },
+    {
+      "id": "c26",
+      "text": "7 vs 28: difference = -3.295, p = 0.162, adjusted p = 0.162",
+      "source": "analyses.q2.result.tests.pairwise[0]",
+      "format": "pairwise_sentence",
+      "note": ""
+    },
+    {
+      "id": "c27",
+      "text": "7 vs 90: difference = -8.914, p < 0.001, adjusted p < 0.001",
+      "source": "analyses.q2.result.tests.pairwise[1]",
+      "format": "pairwise_sentence",
+      "note": ""
+    },
+    {
+      "id": "c28",
+      "text": "28 vs 90: difference = -5.619, p = 0.017, adjusted p = 0.034",
+      "source": "analyses.q2.result.tests.pairwise[2]",
+      "format": "pairwise_sentence",
+      "note": ""
+    },
+    {
+      "id": "c29",
+      "text": "| cement | strength | 89 | 0.7075 | p < 0.001 | 0.672 | p < 0.001 |",
+      "source": "analyses.q3.result.pairs[0]",
+      "format": "corr_row",
+      "note": ""
+    },
+    {
+      "id": "c30",
+      "text": "| cement | age | 89 | 0.005912 | p = 0.956 | 0.006564 | p = 0.951 |",
+      "source": "analyses.q3.result.pairs[1]",
+      "format": "corr_row",
+      "note": ""
+    },
+    {
+      "id": "c31",
+      "text": "| strength | age | 89 | 0.3864 | p < 0.001 | 0.3793 | p < 0.001 |",
+      "source": "analyses.q3.result.pairs[2]",
+      "format": "corr_row",
+      "note": ""
+    },
+    {
+      "id": "c32",
+      "text": "| intercept | 21.63 | 2.123 | 10.19 | p < 0.001 | [17.41, 25.85] |",
+      "source": "analyses.q4.result.coefficients[0]",
+      "format": "coef_row",
+      "note": ""
+    },
+    {
+      "id": "c33",
+      "text": "| cement | 0.05846 | 0.005313 | 11 | p < 0.001 | [0.0479, 0.06903] |",
+      "source": "analyses.q4.result.coefficients[1]",
+      "format": "coef_row",
+      "note": ""
+    },
+    {
+      "id": "c34",
+      "text": "| age | 0.1023 | 0.01716 | 5.964 | p < 0.001 | [0.06821, 0.1364] |",
+      "source": "analyses.q4.result.coefficients[2]",
+      "format": "coef_row",
+      "note": ""
+    },
+    {
+      "id": "c35",
+      "text": "chi-square test of independence: chi2(2) = 1.591, p = 0.451, Cramer's V = 0.1337",
+      "source": "analyses.q5.result.chi_square",
+      "format": "test_summary",
+      "note": ""
+    },
+    {
+      "id": "c36",
+      "text": "| 28 | 30 | 33.7% |",
+      "source": "analyses.q6.result.tables[0].categories[0]",
+      "format": "freq_row",
+      "note": ""
+    },
+    {
+      "id": "c37",
+      "text": "| 90 | 30 | 33.7% |",
+      "source": "analyses.q6.result.tables[0].categories[1]",
+      "format": "freq_row",
+      "note": ""
+    },
+    {
+      "id": "c38",
+      "text": "| 7 | 29 | 32.6% |",
+      "source": "analyses.q6.result.tables[0].categories[2]",
+      "format": "freq_row",
+      "note": ""
+    },
+    {
+      "id": "c39",
+      "text": "| A | 50 | 56.2% |",
+      "source": "analyses.q6.result.tables[1].categories[0]",
+      "format": "freq_row",
+      "note": ""
+    },
+    {
+      "id": "c40",
+      "text": "| B | 39 | 43.8% |",
+      "source": "analyses.q6.result.tables[1].categories[1]",
+      "format": "freq_row",
+      "note": ""
+    },
+    {
+      "id": "c41",
+      "text": "| ctl | 18 | 10.17 | 1.211 | 10.24 | 9.442 | 11 | 8.02 | 12.41 |",
+      "source": "analyses.q8.result.groups[0]",
+      "format": "group_row",
+      "note": ""
+    },
+    {
+      "id": "c42",
+      "text": "| trt | 17 | 12.48 | 2.456 | 12.5 | 10.64 | 14.49 | 7.96 | 16.17 |",
+      "source": "analyses.q8.result.groups[1]",
+      "format": "group_row",
+      "note": ""
+    },
+    {
+      "id": "c43",
+      "text": "Welch two-sample t-test: t(23.05) = -3.495, p = 0.002, difference = -2.309 (95% CI -3.675 to -0.9425), Cohen's d = -1.203",
+      "source": "analyses.q8.result.tests.primary",
+      "format": "test_summary",
+      "note": ""
+    }
+  ]
+}

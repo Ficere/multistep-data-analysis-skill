@@ -1,2 +1,2 @@
-https://github.com/Ficere/research-data-visualization-skill
+https://github.com/Ficere/multistep-data-analysis-skill
 SKILL.md

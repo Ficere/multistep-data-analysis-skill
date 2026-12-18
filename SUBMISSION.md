@@ -1,79 +1,78 @@
-# SUBMISSION — 科研数据可视化：图上的每个元素都能回到原始数据
+# SUBMISSION — 多步骤数据分析：从原始表到可复算的报告
 
 ## 好任务
 
-**真实问题**：科研图件最常见的失败不是「画不出来」，而是**图与数据对不上**：把无序分类的比较画
-成饼图，把时间序列画成并列柱；坐标轴截断基线或把对数轴当线性轴；误差线不写清是 SD、SEM 还是
-95% CI，不写 n；配色在灰度打印或色觉障碍读者眼中不可区分；图注脱离正文读不懂；清洗时静默丢行，
-换一台机器重跑得到另一张图。审稿人和读者无法从图上看出结论是否来自数据。
+**真实问题**：科研数据交给 Agent 时通常是一批原始表格加一句需求。真正难的是**多步骤编排**——导入、
+字段核对、清洗、统计假设、检验/建模、作图、报告回填，每一步依赖上一步；任何一步口径走偏，后面的
+数字和结论整体失真。现有 Agent 的典型失败是：任务边界不清（不知道用哪张表、算哪一列）；换一份同
+结构数据就跑不动；清洗时静默丢行、说不清删了多少行按什么规则；统计检验不看前提、不做多重比较校正；
+报告里的数字是手抄的，与结果对不上；失败时只剩一句结论，无法定位哪一步坏了；结果进不了真实科研
+流程，科研人员还得自己重做一遍。
 
-**为什么值得做**：一张图要进入投稿或正式报告，必须同时满足三点：图形选择与数据结构/分析目的
-匹配；图上每个数值、误差线、坐标轴与统计标注都能从原始表复算并逐元素核对；从原始数据到成图的
-链条能被他人按记录独立重跑。现有绘图 Agent 常在「生成一张漂亮的图」后停下，没有把清洗口径、
-统计检验、图注定义、灰度/色盲可读性和导出规格串成可复核的门禁。本 Skill 把这条链条固化为
-「数据画像 → 声明式图件规格 → 确定性统计/渲染 → 图注 → 独立审计 → 契约组装」的可重复流程。
+**为什么值得做**：一份能进入组会/投稿/内部评审的分析报告必须同时满足：每一步口径显式可查（清洗
+规则与行数影响、排除的 n、假设筛查结果）；数字可回算（报告里的数与结果文件、清洗后的数据一致）；
+同一输入换人按记录重跑得到同样结果；失败和限制不被掩盖。本 Skill 把「声明式分析计划 → 确定性
+清洗/统计/图表 → 报告数字 claim 登记 → 独立重算校验 → 契约组装」固化为可重复流程。
 
-**边界**：不做实验设计、统计方法创新、论文正文写作与图像后期美化；不做交互仪表盘；相关不等于因果；
-统计检验覆盖比较/相关/简单 OLS，不对重复测量/混合模型/生存分析作承诺。
+**边界**：不做实验设计、因果推断、复杂模型（混合效应、生存分析、多重插补、SEM）、机器学习与
+论文写作；观测数据只报告关联不推断因果；不预置任何正式案例答案。
 
 ## 好作品
 
 **入口**：`SKILL.md`（合法 `name`/`description` YAML frontmatter；触发条件、12 条不可违反规则、
-运行契约、Step 0–7 工作流、异常表、限制、文件分工）。平台把 Skill 装到 `/skills/weekly-skill`，
-Agent 在 `/input/case.json` + `/input/task.md` + 数据文件上按 `SKILL.md` 执行，产物写 `/app/output`，
+运行契约、Step 0–7 工作流、计划 schema、清洗规则、异常表、限制、文件分工）。平台把 Skill 装到
+`/skills/weekly-skill`，Agent 在 `/input/case.json` + `/input/task.md` + 数据上执行，写 `/app/output`，
 `result.json` 含 `case_id` 与全部 `output_contract` 字段。只依赖 Python 3 标准库。
 
-**文件清单**（42 个文本文件，约 460 KB，无二进制/符号链接）：
+**文件清单**（56 个文本文件，约 600 KB，无二进制/符号链接）：
 
 | 目录 | 内容 |
 |---|---|
-| `SKILL.md` | 主流程、硬规则、图型选择表、spec 字段、异常处理、限制 |
-| `scripts/probe_env.py` | Python/库/字体/渲染后端探测 |
-| `scripts/discover_case.py` | 扫描 `/input`：case_id、task.md、`output_contract`、CSV/TSV/JSON/JSONL/SQLite 表 + case.json 内嵌数组 → `tables.json`/`discovery.json`/`case_facts.md` |
-| `scripts/profile_data.py` | 列类型/缺失/重复/范围/类别/图型建议 → `data_profile.md`/`.json`/`suggested_charts.json` |
-| `scripts/datalib.py` | 读表（CSV/TSV/JSON/JSONL/SQLite/xlsx 可选）、类型推断、画像、契约解析、JSON 展平 |
-| `scripts/prep.py` | 透明清洗：缺失/重复/离群/过滤/派生，逐步 `rows_before/after/removed/examples` 与行数对账 |
-| `scripts/statslib.py` | 仅标准库统计：描述统计、Welch/Student t、单因素 ANOVA、Kruskal-Wallis、Mann-Whitney、卡方、Fisher、Pearson/Spearman、OLS（系数/CI/VIF/残差）、Holm/BH/Bonferroni、Cohen's d/η²/rank-biserial |
-| `scripts/figspec.py` | spec 规范化、清洗调用、分组统计/检验/拟合/直方图/相关矩阵、**自动图注**（n、误差线定义、检验、数据准备）、需求检查 |
-| `scripts/figlib.py` | 小型矢量画布：SVG（mm 物理尺寸）+ 2× 超采样内置 PNG（5×7 点阵字体、ASCII 转写、OKabe-Ito 调色板、灰度亮度函数） |
-| `scripts/render_figure.py` | 7 种图型：bar / grouped_bar / box / scatter / line / histogram / heatmap；布局、nice 刻度、对数轴、误差线、图例、数值标签、p 括号/副标题、热图色标与星号 |
-| `scripts/compute_stats.py` | 校验 spec → 清洗 → 统计/检验 → `stats.json`、`prep_<id>.json` |
-| `scripts/audit_figure.py` | **独立重算**并审计：数据↔统计↔图形↔图注↔文件（26 类检查） |
-| `scripts/assemble_outputs.py` | 复制图件、生成报告/审计摘要/计划/`reproduce.sh`、契约映射、`result.json` |
-| `scripts/caseio.py` | 输入发现与 `output_contract` 字段→产物映射（文件名提示/键名启发式/Agent 覆盖） |
-| `scripts/selfcheck.py` | 合成案例端到端自检（48 项，含负例与空输入） |
-| `reference/*.md` | 图型选择矩阵、编码规则、图注指南、导出规格、质量检查表、spec schema |
-| `templates/figure_spec.template.json` | 声明式图件规格起点 |
-| `examples/` | 合成输入与运行输出（仅文本；SVG 保留，PNG 因包内禁二进制而省略） |
+| `SKILL.md` | 主流程、硬规则、计划示例、分析类型表、清洗规则、异常处理、限制 |
+| `scripts/probe_env.py` | Python/库探测 |
+| `scripts/discover_case.py` | 扫描 `/input`：case_id、task.md、`output_contract`、CSV/TSV/JSON/JSONL/SQLite 表 + 内嵌数组 |
+| `scripts/profile_data.py` | 列类型/缺失/重复/范围/类别/图型建议 → `data_profile.md` |
+| `scripts/datalib.py` | 读表（CSV/TSV/JSON/JSONL/SQLite/xlsx 可选）、类型推断、画像、契约解析 |
+| `scripts/prep.py` | 透明清洗引擎：缺失（drop/mean/median/group_median/constant/flag/drop_column）、重复（exact/keys）、离群（IQR/z-score；flag/remove/winsorize）、过滤、派生；逐步行数对账 |
+| `scripts/statslib.py` | 仅标准库统计：描述统计、Welch/Student t、单因素 ANOVA、Kruskal-Wallis、Mann-Whitney、卡方、Fisher、Pearson/Spearman、OLS（系数/SE/t/p/CI、R²/adj R²、F、VIF、残差）、Holm/BH/Bonferroni、Cohen's d/η²/rank-biserial/Cramér's V |
+| `scripts/run_pipeline.py` | 核心：数据集（选择/rename/SQL 派生）→ 清洗 → 7 类分析（descriptive / group_comparison / correlation / regression / contingency / frequency / sql）→ 自动图表 → 报告（claim 登记）→ `analysis_results.json`/`cleaning_audit.json`/`cleaning_impact.csv`/`charts_meta.json`/`run_notes.json`；计划/分析失败如实记录 |
+| `scripts/reportfmt.py` | 数字/表格行格式化器 + `ClaimBook` + 路径解析（run 与 validate 共用） |
+| `scripts/charts.py` | 自动图表：柱状图（均值±SD、n、检验副标题）、散点（OLS 线+注释）、直方图、折线；SVG + 300 dpi PNG + 数据 CSV |
+| `scripts/validate_outputs.py` | **独立校验门禁**：报告 claim 重推导、清洗行数对账、从 `cleaned/*.csv` 重算均值/SD/n、Pearson r、OLS 系数/R²、列联表、频数、图表文字与结果一致、契约字段 → `validation.json` |
+| `scripts/assemble_outputs.py` | 复制产物、生成 `figure_captions.md`/`analysis_audit.md`/`reproduce.sh`、契约映射、`result.json` |
+| `scripts/caseio.py` | 输入发现与 `output_contract` 字段→产物映射 |
+| `scripts/figlib.py` | 小型矢量画布（SVG + 2× 超采样内置 PNG） |
+| `scripts/selfcheck.py` | 合成案例端到端自检（54 项，含负例与部分交付） |
+| `reference/*.md` | 计划 schema、统计指南（检验选择/假设/效应量/措辞）、报告与数字回填、质量检查表 |
+| `templates/analysis_plan.template.json` | 分析计划模板 |
+| `examples/` | 合成输入与实际输出（仅文本；SVG 保留，PNG 因包内禁二进制而省略） |
 
 **关键设计（逐条对照 rubric）**：
 
-- **实际效果·任务完成度**：不是给建议，而是真的产出**可投稿图件**——矢量 SVG + 300 dpi PNG +
-  绘图数据 CSV + 独立图注 + 报告 + 审计；7 种图型覆盖比较/分布/相关/趋势/相关矩阵。
-- **实际效果·正确性**：所有图上数字来自 `compute_stats.py` 对原始表的重算；`audit_figure.py`
-  **不信任 `stats.json`**，用原始表重跑清洗与统计再对比；柱高/误差线/散点数/直方图计数/热图矩阵
-  与 `figure_data.csv` 逐项核对；柱状图强制零基线；对数轴用 10 的幂刻度；统计检验由 spec 决定，
-  p 值只出现在 `stats.json` 与自动标注中，不能手写。
-- **实际效果·完整性**：坐标轴「变量（单位）」、图例、误差线定义、每组 n、统计标注、色标/星号、
-  图注、导出规格、清洗日志、来源 sha256、限制/不确定性全部落盘。
-- **实际效果·可核验性**：`result.json` 记录输入文件 sha256、表与行数、每个图的 key_results、
-  artifacts（sha256/bytes）、change_log、reproduce.sh 命令序列；同一输入重跑 SVG/PNG 字节一致。
-- **使用增益**：把「读题 → 选图 → 清洗 → 统计 → 画图 → 写图注 → 自查」压缩为 6 条可复制命令
-  + 一份 JSON 规格；审计直接指出缺什么（`stats_mismatch`/`caption_complete`/`ylabel`/`file_missing`…），
-  减少重画、格式调整、人工核对与返工。
-- **创新增益**：(1) **数据↔统计↔图↔图注的独立审计门禁**（重算而非自查）；(2) **色觉友好 + 灰度
-  第二编码**：Okabe-Ito 调色板 + 直接数值标签/点形/线型，审计计算亮度差并在需要时断言第二编码；
-  (3) **自动生成可审计图注**：从 `stats.json` 取 n、误差线定义、检验统计量/自由度/p/效应量；
-  (4) **仅标准库的矢量+光栅双后端**：同一显示列表输出 SVG 与 300 dpi PNG，无 matplotlib/cairo
-  依赖，确定性可复现；(5) **透明清洗规则引擎**：缺失/重复/离群/过滤/派生逐步记录行数与受影响行，
-  rows_in − removed = rows_out 由审计核对。
-- **可靠体验**：中英文触发词；声明式 spec（最小只需 `chart/table/x/y`）；CSV/TSV/JSON/JSONL/SQLite
-  （多表）+ case.json 内嵌数组；CJK 列名/编码回退（utf-8-sig/utf-8/gb18030/latin-1）；异常表覆盖
-  缺值、少样本、类型混杂、缺单位、类别过多、空表、SQLite 多表、宽/长表、中文乱码、xlsx 不可读、
-  审计失败与时间不足的部分交付；`status` 只有 `ok/partial/failed`，未映射契约字段如实记
-  `contract_missing`。
-- **生态贡献**：`SKILL.md` + 6 份 reference + 模板 + 合成示例 + 48 项自检；脚本无案例硬编码，
-  换数据/换问题只需改 spec；公开 GitHub 仓库。
+- **实际效果·任务完成度**：真的走完整条链——数据发现 → 字段映射 → 清洗 → 描述/比较/相关/回归/
+  列联/频数/SQL → 图表 → 报告 → 校验 → 契约交付；不是给一段分析建议。
+- **实际效果·正确性**：所有数字由确定性引擎从清洗后的行算出；`validate_outputs.py` **不信任报告
+  和结果**——从 `work/cleaned/<id>.csv` 重算分组均值/SD/n、Pearson r、OLS 系数与 R²、列联表、频数
+  并对比；测试统计量用自实现的 t/F/卡方/正态分布函数，不依赖 SciPy。
+- **实际效果·完整性**：每个分析给出方法、结果表、假设筛查、排除的 n、效应量；报告含数据对齐、
+  清洗日志、图表、可复现命令、限制与不确定性；`result.json` 提供机器可读的关键结果。
+- **实际效果·可核验性**：报告里每个数字/表格行都在 `report_claims.json` 登记 `source`（结果路径）与
+  `format`；校验重推导并确认出现在报告中。改报告数字或改结果都会被拒绝；清洗每步
+  `before − removed = after`，数据集 `rows_in − removed = rows_out = cleaned CSV 行数`。
+- **使用增益**：把「读题 → 字段映射 → 清洗 → 统计 → 图表 → 报告 → 自查」压缩为 5 条可复制命令 +
+  一份 JSON 计划；报告自动生成且数字可回填；校验直接指出哪一步不一致（report_claims / stats_* /
+  cleaning_reconciles / chart_*），减少人工核对、改代码、补字段与重跑。
+- **创新增益**：(1) **报告数字 claim 登记 + 独立重算校验**（不是自述「已核对」）；(2) **清洗行数
+  对账**（逐步 before/after/removed、examples、rows_in−removed=rows_out）；(3) **默认不静默丢行**
+  （missing_default=keep）并把 listwise/pairwise 排除数写进每个分析；(4) **分析计划声明式**：
+  字段对齐/SQL 派生/清洗/检验/报告范围全部在一个可审阅 JSON 里；(5) **零第三方依赖**的统计函数、
+  矢量+光栅图表与确定性输出（重跑字节一致）。
+- **可靠体验**：中英文触发词；7 类分析覆盖常见科研表格任务；CSV/TSV/JSON/JSONL/SQLite（多表/
+  只读 SQL）/case.json 内嵌数组；CJK 列名与编码回退；异常表覆盖缺值、重复、离群、类型混杂、
+  小样本、正态/方差假设、共线、SQL 失败、多表、宽/长表、空输入、契约缺字段、时间不足；
+  `status` 只有 `ok/partial/failed`，失败分析如实列出。
+- **生态贡献**：`SKILL.md` + 4 份 reference + 模板 + 合成示例 + 54 项自检；无案例硬编码；换数据/
+  换问题只需改计划 JSON；公开 GitHub 仓库。
 
 **最小调用示例**（合成，非正式案例）：
 
@@ -83,40 +82,43 @@ mkdir -p "$W" "$O"
 python3 "$SKILL/scripts/probe_env.py" --work "$W"
 python3 "$SKILL/scripts/discover_case.py" --input "$I" --work "$W"
 python3 "$SKILL/scripts/profile_data.py" --work "$W"
-# 读 task.md / case_facts.md / data_profile.md，写 $W/figure_spec.json（见 templates/）
-python3 "$SKILL/scripts/compute_stats.py" --work "$W"
-python3 "$SKILL/scripts/render_figure.py" --work "$W"
-python3 "$SKILL/scripts/audit_figure.py" --work "$W"          # 必须 RESULT: PASS
+# 读 task.md / case_facts.md / data_profile.md，写 $W/analysis_plan.json（见 templates/）
+python3 "$SKILL/scripts/run_pipeline.py" --input "$I" --work "$W"
+python3 "$SKILL/scripts/validate_outputs.py" --work "$W"
 python3 "$SKILL/scripts/assemble_outputs.py" --input "$I" --work "$W" --output "$O"
+python3 "$SKILL/scripts/validate_outputs.py" --work "$W" --output "$O"
 ```
 
-示例输入 `examples/synthetic_case/`（91 行混凝土强度 CSV，含缺失、重复行、中文列名）、实际输出
-`examples/example_output/`（`case_id=SYN-VIZ-01`，**仅为示例**，非平台固定案例）。
+示例输入 `examples/synthetic_case/`、实际输出 `examples/example_output/`（`case_id=SYN-ANALYSIS-01`，
+**仅为示例**，非平台固定案例）。
 
-**适用条件**：任意表格数据 + 一个可视化问题；数据可为 CSV/TSV/JSON/JSONL/SQLite 或 case.json
-内嵌数组；x 可为数值/类别/日期（字符串）。**不适用**：地图、网络图、3D、动画、分面拼图（可拆多图）。
+**适用条件**：表格数据 + 一个或多个分析问题（比较/相关/回归/交叉表/频数/自定义 SQL）；数据可为
+CSV/TSV/JSON/JSONL/SQLite 或 case.json 内嵌数组。
 
 ## 好效果
 
 **本地真实执行证据（合成自备案例，不涉及任何隐藏/正式案例）**：
 
-1. `python3 outputs/scripts/selfcheck.py --work work/_selfcheck` → **`RESULT: PASS (48/48 checks)`**：
-   - 发现 91 行 CSV + 40 行 SQLite（`study.sqlite:samples`）两张表，`case_id`/6 个契约字段读取正确；
-   - 画像：1 个缺失值被计数、1 行完全重复被识别、中文列名 `混合类型` 正确推断为 categorical；
-   - 单图：89/91 行进入绘图（1 缺失 + 1 重复的日志可对账），3 组 n=29/30/30，均值 42.8/46.1/51.7 MPa，
-     one-way ANOVA F(2,86)=7.70、p<0.001（η²=0.15），两两 Welch + Holm 校正；
-   - 审计：`PASS`（pass=29, warn=0, fail=0，示例）；`result.json` `status=ok`，6 个契约字段均映射到
-     非空文件；SVG 物理宽度 90 mm；PNG 预览 1063×850 px（300 dpi）；图注含 `n = 29 to 30 per group`、
-     `± 1 SD`、ANOVA；报告含 Cleaning log 与图型理由；
-   - 确定性：重跑全流程 SVG 与 PNG **字节完全一致**；
-   - 8 图全图型：bar / grouped_bar / box / scatter（Pearson r=0.71、OLS R²=0.50）/ histogram / line
-     （数值 x 两组各 3 点、95% CI 误差线）/ heatmap（r 矩阵 + 星号 + 色标）/ 来自 SQLite 的 bar，审计
-     全通过，`result.json` 列出 8 图并合并图注到契约文件名；
-   - 负例：篡改 `stats.json` 均值 → `stats_mismatch`；删 SVG → `file_missing`；未知列 → compute_stats
-     非零退出；图注缺 n → `caption_complete` fail；未映射契约字段 → `status=partial` +
-     `contract_missing`；空输入 → 零表、拒绝计算（不虚构数据）。
-2. **示例运行**：`examples/synthetic_case` → `examples/example_output`（2 图，SVG-only）：
-   审计 `pass=29 warn=0 fail=0`，`result.json` `status=ok`；见 `examples/example_output/`。
+1. `python3 outputs/scripts/selfcheck.py --work work/_selfcheck` → **`RESULT: PASS (54/54 checks)`**：
+   - 发现并画像 91 行 CSV（1 个缺失、1 行完全重复、中文列名 `混合类型`）+ 40 行 SQLite 表；
+   - 清洗：concrete 91 → 89（派生 `age_months`、删 1 行完全重复、删 1 行缺失结局），samples 40 → 35
+     （`id >= 5` 过滤）；每步 `rows_before − removed = rows_after`；`cleaning_audit.json` 与结果一致；
+   - 分析：`q2` 组均值 42.80/46.09/51.71（n=29/30/30），ANOVA F(2,86)=7.696、p<0.001（η²=0.1518），
+     两两 Welch + Holm；`q3` cement–strength r=0.7075；`q4` OLS R²=0.6467、n=89、系数表含截距+2
+     预测变量；`q5` χ² 列联表 n=89；`q7` SQL 分组查询 3 行；`q8` SQLite 组 Welch t（n=35）；
+   - 报告：`analysis_report.md` 含 43 条 claim（全部可重推导）、关键数字与检验、清洗日志、限制；
+   - 校验：`validate_outputs.py` → `pass=48 warn=1 fail=0`；组装后最终门禁 `pass=52 fail=0`；
+   - 组装：`status=ok`，契约字段（report/figure/stats/code/audit）均映射到非空文件，
+     `clean_concrete.csv` 89 数据行，`cleaning_impact.csv`、`figure_captions.md`、`analysis_audit.md`
+     齐备；
+   - 确定性：重跑 pipeline，报告 / 结果 / 图表字节完全一致；
+   - 负例：改报告数字 → `report_claims` 拒绝；改结果均值 → `report_claims`/`stats_q2` 拒绝；改
+     `cleaning_audit.json` rows_out → `cleaning_audit_consistency`/`cleaning_reconciles` 拒绝；删
+     图表 → `chart_q2_files`；未知列 → 该分析记为 failed；未知数据集 → 退出码 1；坏 SQL → 退出码 3
+     + `partial` + 失败分析列在报告与 `result.json`；未映射契约字段 → `partial` + `contract_missing`
+     + 最终门禁拒绝；空输入 → 计划校验失败，不虚构数据。
+2. **示例运行**：`examples/synthetic_case` → `examples/example_output`（`chart_png: false` 保持纯文本）：
+   8 个分析、6 张 SVG 图表，校验 `pass=52 fail=0`，`result.json` `status=ok`。
 3. **SHA 可核验**：`result.json.artifacts` 记录每个输出文件 sha256 与 bytes；输入文件 sha256 记录在
    报告与 `sources` 中。
 
@@ -125,11 +127,11 @@ python3 "$SKILL/scripts/assemble_outputs.py" --input "$I" --work "$W" --output "
 - 未在平台 3 个固定隐藏案例上运行，**没有平台分数**；本报告不含任何 benchmark 分数。
 - 未做本地「基础 Agent vs Skill Agent」对照——该对照由平台在固定案例 × 3 次重复上产生；本包提供
   可复跑流程、合成自检与可复算的证据链。
-- 隐藏案例的字段名/单位/问题需由 Agent 读题后写入 `figure_spec.json`：映射错误（例如把类别列当
-  数值列）会传到统计与图；`profile_data.md`、审计与报告的限制段会暴露问题，但最终仍需回到
-  `task.md` 核对。
-- PNG 预览的内置点阵字体不含 CJK 字形（SVG 含完整中文）；正式投稿以 SVG 为准，或在运行时环境中
-  用带 CJK 字体的工具再光栅化。
-- 统计覆盖比较、相关与简单 OLS；正态性用偏度/峰度阈值筛查（非正式检验）；重复测量、混合模型、
-  生存分析、因果推断不在范围内。
-- 审计验证内部一致性与版式规范，不能替代领域评审对「问题与图型是否匹配」的最终判断。
+- 隐藏案例的字段含义/单位/问题需由 Agent 读题后写入 `analysis_plan.json`；映射或规则错误会传导到
+  结果、报告与图表（校验保证彼此一致，不能替你判断列义），因此必须回 `task.md`/`case_facts.md`
+  核对；`profile_data.md` 与报告限制段会暴露类型/缺失/小样本等问题。
+- 分析类型限于 7 类；混合模型、生存分析、多重插补、倾向评分、因果推断、时间序列、ML 不在范围内。
+- 正态性用偏度/峰度阈值筛查（非正式检验），方差齐性用方差比提示；更严格的需求需在报告说明未覆盖。
+- 图表 PNG 预览用内嵌点阵字体（ASCII 转写），非 ASCII 字形只在 SVG 中完整；`chart_png: false` 可
+  只出 SVG。
+- 报告章节固定；额外叙述通过 `report.summary` / `report.limitations` 注入，或改模板后重跑。

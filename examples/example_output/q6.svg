@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="90.00mm" height="72.00mm" viewBox="0 0 255.12 204.09" role="img">
+<title>Counts</title>
+<desc>**Counts.** Count by age. Bars show the group mean with error bars (no error bars);  (shown under the labels). n = 89 observations.</desc>
+<rect x="0" y="0" width="255.12" height="204.09" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" stroke-linecap="butt" stroke-linejoin="miter" shape-rendering="geometricPrecision">
+<text x="8.00" y="13.00" font-size="8.96" fill="#1a1a1a" text-anchor="start" font-weight="700">Counts</text>
+<text x="8.00" y="25.00" font-size="6.88" fill="#555555" text-anchor="start">n = 89 observations</text>
+<text x="8.00" y="40.00" font-size="8.00" fill="#1a1a1a" text-anchor="start" font-weight="700">Count</text>
+<text x="142.56" y="198.09" font-size="8.00" fill="#1a1a1a" text-anchor="middle">age</text>
+<line x1="40.00" y1="176.09" x2="245.12" y2="176.09" stroke="#e3e3e3" stroke-width="0.35"/>
+<line x1="40.00" y1="140.28" x2="245.12" y2="140.28" stroke="#e3e3e3" stroke-width="0.35"/>
+<line x1="40.00" y1="104.46" x2="245.12" y2="104.46" stroke="#e3e3e3" stroke-width="0.35"/>
+<line x1="40.00" y1="68.64" x2="245.12" y2="68.64" stroke="#e3e3e3" stroke-width="0.35"/>
+<line x1="37.50" y1="176.09" x2="40.00" y2="176.09" stroke="#333333" stroke-width="0.55"/>
+<text x="35.50" y="178.43" font-size="6.88" fill="#1a1a1a" text-anchor="end">0</text>
+<line x1="37.50" y1="140.28" x2="40.00" y2="140.28" stroke="#333333" stroke-width="0.55"/>
+<text x="35.50" y="142.62" font-size="6.88" fill="#1a1a1a" text-anchor="end">10</text>
+<line x1="37.50" y1="104.46" x2="40.00" y2="104.46" stroke="#333333" stroke-width="0.55"/>
+<text x="35.50" y="106.80" font-size="6.88" fill="#1a1a1a" text-anchor="end">20</text>
+<line x1="37.50" y1="68.64" x2="40.00" y2="68.64" stroke="#333333" stroke-width="0.55"/>
+<text x="35.50" y="70.98" font-size="6.88" fill="#1a1a1a" text-anchor="end">30</text>
+<line x1="40.00" y1="176.09" x2="245.12" y2="176.09" stroke="#333333" stroke-width="0.60"/>
+<line x1="40.00" y1="45.00" x2="40.00" y2="176.09" stroke="#333333" stroke-width="0.60"/>
+<line x1="40.00" y1="45.00" x2="245.12" y2="45.00" stroke="#333333" stroke-width="0.00"/>
+<rect x="53.67" y="68.64" width="41.02" height="107.45" fill="#0072B2" stroke="#1a1a1a" stroke-width="0.35"/>
+<text x="74.19" y="66.14" font-size="6.54" fill="#1a1a1a" text-anchor="middle">30</text>
+<text x="74.19" y="185.04" font-size="6.88" fill="#1a1a1a" text-anchor="middle">28</text>
+<rect x="122.05" y="68.64" width="41.02" height="107.45" fill="#0072B2" stroke="#1a1a1a" stroke-width="0.35"/>
+<text x="142.56" y="66.14" font-size="6.54" fill="#1a1a1a" text-anchor="middle">30</text>
+<text x="142.56" y="185.04" font-size="6.88" fill="#1a1a1a" text-anchor="middle">90</text>
+<rect x="190.42" y="72.22" width="41.02" height="103.87" fill="#0072B2" stroke="#1a1a1a" stroke-width="0.35"/>
+<text x="210.93" y="69.72" font-size="6.54" fill="#1a1a1a" text-anchor="middle">29</text>
+<text x="210.93" y="185.04" font-size="6.88" fill="#1a1a1a" text-anchor="middle">7</text>
+</g></svg>
