@@ -1,0 +1,12 @@
+{
+  "case_id": "SYN-VIZ-01",
+  "question": "Does compressive strength differ across curing ages?",
+  "output_contract": {
+    "figure": "figure.svg",
+    "caption": "figure_caption.md",
+    "report": "figure_report.md",
+    "stats": "stats.json",
+    "code": "reproduce.sh",
+    "audit": "figure_audit.md"
+  }
+}

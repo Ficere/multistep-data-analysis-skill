@@ -1,0 +1,43 @@
+{
+  "case_id": "COPY_FROM_DISCOVERY_OR_OMIT",
+  "notes": [],
+  "data_rules": {
+    "missing_default": "drop_rows",
+    "duplicates": [{"action": "drop_exact", "keep": "first"}]
+  },
+  "output_contract_map": {},
+  "figures": [
+    {
+      "id": "fig1",
+      "question": "What question does this figure answer?",
+      "intent": "comparison",
+      "chart": "bar",
+      "table": "REPLACE_WITH_TABLE_ID",
+      "x": {"column": "REPLACE_X_COLUMN", "label": "X label", "unit": ""},
+      "y": {"column": "REPLACE_Y_COLUMN", "label": "Y label", "unit": ""},
+      "aggregate": "mean",
+      "error": {"type": "sd"},
+      "stat_test": {"type": "auto", "alpha": 0.05, "adjust": "holm"},
+      "annotate": {"n": true, "values": true},
+      "title": "Optional short title",
+      "notes": [],
+      "style": {
+        "width_mm": 90,
+        "height_mm": 72,
+        "font_pt": 8,
+        "palette": "okabe_ito",
+        "dpi": 300,
+        "formats": ["svg", "png"],
+        "grayscale_safe": true,
+        "grid": true
+      },
+      "export": {
+        "svg": "figure.svg",
+        "png": "figure.png",
+        "data": "figure_data.csv",
+        "caption": "figure_caption.md",
+        "stats": "stats.json"
+      }
+    }
+  ]
+}

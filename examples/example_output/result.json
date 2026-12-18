@@ -1,0 +1,265 @@
+{
+  "case_id": "SYN-VIZ-01",
+  "status": "ok",
+  "summary": "Does compressive strength differ across curing ages?; Is cement content associated with compressive strength? | figures: 2 | audit pass=29 warn=0 fail=0",
+  "figures": [
+    {
+      "id": "fig1",
+      "question": "Does compressive strength differ across curing ages?",
+      "chart": "bar",
+      "intent": "comparison",
+      "files": {
+        "svg": "figure.svg",
+        "data": "figure_data.csv",
+        "caption": "figure_caption.md",
+        "stats": "stats.json"
+      },
+      "caption": "**Figure 1.** Compressive strength (MPa) by Curing age (days).\n\nBars show the mean with error bars (± 1 SD).\n\nn = 29 to 30 per group (shown under the axis labels).\n\none-way ANOVA: F(2, 86) = 7.7, p <0.001, η² = 0.15.\n\nPairwise Welch t-tests (holm-adjusted): 7 vs 28: p_adj = 0.162; 7 vs 90: p_adj = <0.001; 28 vs 90: p_adj = 0.034.\n\nNormality screen: skewness = -0.29, excess kurtosis = -0.81 (passed).\n\nData: `concrete.csv`; 89 of 91 rows used after logged data preparation (missing/duplicate/outlier rules are recorded in the cleaning log).\n\nSynthetic demo data; strengths are illustrative only.",
+      "rows_used": 89,
+      "key_results": {
+        "primary": {
+          "test": "anova",
+          "statistic": 7.696280047725766,
+          "p_value": 0.0008417276298878285
+        },
+        "groups": [
+          {
+            "x": "7",
+            "series": null,
+            "n": 29,
+            "mean": 42.79965517241379,
+            "sd": 8.767091260079457,
+            "median": 43.04,
+            "q1": 37.56,
+            "q3": 50.22
+          },
+          {
+            "x": "28",
+            "series": null,
+            "n": 30,
+            "mean": 46.09433333333333,
+            "sd": 9.113130989774131,
+            "median": 48.739999999999995,
+            "q1": 37.56,
+            "q3": 52.8775
+          },
+          {
+            "x": "90",
+            "series": null,
+            "n": 30,
+            "mean": 51.71333333333334,
+            "sd": 8.621442128079043,
+            "median": 51.235,
+            "q1": 46.162499999999994,
+            "q3": 58.855000000000004
+          }
+        ],
+        "pairwise": [
+          {
+            "group1": "7",
+            "group2": "28",
+            "p_value": 0.16240569822369655,
+            "p_adj": 0.16240569822369655
+          },
+          {
+            "group1": "7",
+            "group2": "90",
+            "p_value": 0.0002280992479063215,
+            "p_adj": 0.0006842977437189645
+          },
+          {
+            "group1": "28",
+            "group2": "90",
+            "p_value": 0.017192298686507852,
+            "p_adj": 0.034384597373015705
+          }
+        ]
+      }
+    },
+    {
+      "id": "fig2",
+      "question": "Is cement content associated with compressive strength?",
+      "chart": "scatter",
+      "intent": "correlation",
+      "files": {
+        "svg": "correlation.svg",
+        "data": "correlation_data.csv",
+        "caption": "correlation_caption.md",
+        "stats": "correlation_stats.json"
+      },
+      "caption": "**Figure 2.** Relationship between Cement content (kg/m3) and Compressive strength (MPa).\n\nPoints are individual observations; the line is the ordinary least-squares fit (y = 25.9 + 0.059·x, R² = 0.5).\n\nn = 89 observations.\n\nPearson r = 0.71, p <0.001 (n = 89).\n\nSpearman ρ = 0.67, p <0.001.\n\nData: `concrete.csv`; 89 of 91 rows used after logged data preparation (missing/duplicate/outlier rules are recorded in the cleaning log).",
+      "rows_used": 89,
+      "key_results": {
+        "pearson": {
+          "r": 0.707526889097303,
+          "p_value": 9.10279561927727e-15,
+          "n": 89
+        },
+        "spearman": {
+          "rho": 0.6719669047233974,
+          "p_value": 5.632030705038404e-13
+        },
+        "fit": {
+          "intercept": 25.86394591953365,
+          "slope": 0.05865206611636009,
+          "intercept_ci": [
+            21.163695272400766,
+            30.56419656666653
+          ],
+          "slope_ci": [
+            0.04616851094010298,
+            0.0711356212926172
+          ],
+          "r2": 0.5005942987957073,
+          "slope_p": 9.10279561927805e-15
+        }
+      }
+    }
+  ],
+  "artifacts": {
+    "correlation.svg": {
+      "sha256": "f65e1e07589dbc6d6f86f2e005a9999c4e60ea47c83e9a1c6ecde707b503ee8b",
+      "bytes": 13904
+    },
+    "correlation_caption.md": {
+      "sha256": "ccdaf4947946f4d85998a88ed2bf6a10e183e5be3e2244db7febbeaf009c265b",
+      "bytes": 435
+    },
+    "correlation_data.csv": {
+      "sha256": "1b93c0dd58eb95297e7d0adf904876f2766acbb79fa72e46deb73da2ba2bde69",
+      "bytes": 1249
+    },
+    "correlation_stats.json": {
+      "sha256": "6fa38f8a896c1f7949435a99f8eb1a98044aebe692bbfc82bd52697867fdb9ac",
+      "bytes": 11437
+    },
+    "figure.svg": {
+      "sha256": "9c5deffd5ac4e2f22761938eaa21d908444a5cdde4a8c6041caa277695ca5139",
+      "bytes": 4790
+    },
+    "figure_audit.md": {
+      "sha256": "743e828985ae8567c03430bcb7413d3d371b6b235c143efecc96d907ded4eb44",
+      "bytes": 1102
+    },
+    "figure_caption.md": {
+      "sha256": "4ac2335b894909f540f7997fab26c596ae04e2829ae4475d660f297c8bd3e4f6",
+      "bytes": 1042
+    },
+    "figure_captions.md": {
+      "sha256": "4ac2335b894909f540f7997fab26c596ae04e2829ae4475d660f297c8bd3e4f6",
+      "bytes": 1042
+    },
+    "figure_data.csv": {
+      "sha256": "92e924720567319f5db881d05b5d5a7cb1421cda743397008be0609b871a347a",
+      "bytes": 224
+    },
+    "figure_plan.json": {
+      "sha256": "9683ccd636d12fae1d8d2e4c57d451ce698f383db0abe8fd69cc054f71ff5de5",
+      "bytes": 2625
+    },
+    "figure_report.md": {
+      "sha256": "72a7d37b8a5aa46e34e52357d500e0ad5e7a452868844c711f7aa5cd9f6a4d8f",
+      "bytes": 6714
+    },
+    "reproduce.sh": {
+      "sha256": "d731003f96697249b5428ff5dfe5e03da01d8ba1895d16f84d20e3c02d576335",
+      "bytes": 957
+    },
+    "stats.json": {
+      "sha256": "48faa22d8b70413360541baa073cf549971d173e5d28cdec5ccf2380fb10db0a",
+      "bytes": 5942
+    }
+  },
+  "sources": {
+    "input_dir": "work/_example/input",
+    "task_md_sha256": "d5b54cbe4b8bb3e72e3c3f9518108ac3110c60c415af418e2e501b394599e4ce",
+    "data_files": [
+      {
+        "name": "concrete.csv",
+        "path": "work/_example/input/concrete.csv",
+        "bytes": 1668,
+        "sha256": "03e5197f6f963929e8276a1d8919731e995100c867ba744d798eebd4d00eba95"
+      }
+    ],
+    "tables": [
+      {
+        "id": "concrete.csv",
+        "rows": 91,
+        "columns": [
+          "Cement (kg/m3)",
+          "Curing age (days)",
+          "Compressive strength (MPa)",
+          "混合类型"
+        ]
+      }
+    ]
+  },
+  "quality": {
+    "audit": {
+      "pass": 29,
+      "warn": 0,
+      "fail": 0
+    },
+    "audit_passed": true,
+    "warnings": []
+  },
+  "uncertainty": [
+    "[fig1] 2 of 91 rows were excluded by logged preparation rules; see cleaning log",
+    "[fig2] 2 of 91 rows were excluded by logged preparation rules; see cleaning log"
+  ],
+  "limitations": [
+    "Synthetic demo case (not an official/hidden case)."
+  ],
+  "contract_missing": [],
+  "change_log": [
+    {
+      "step": "discover_case",
+      "note": "1 data file(s), 1 table(s)"
+    },
+    {
+      "step": "compute_stats",
+      "note": "descriptive statistics, tests and fit recomputed from raw rows"
+    },
+    {
+      "step": "render_figure",
+      "note": "2 figure(s) drawn to SVG + PNG"
+    },
+    {
+      "step": "audit_figure",
+      "note": "pass=29 warn=0 fail=0"
+    },
+    {
+      "step": "assemble_outputs",
+      "note": "contract files copied; result.json written"
+    }
+  ],
+  "run": {
+    "skill": "research-data-visualization",
+    "generator": "assemble_outputs.py",
+    "python": "3.14.6",
+    "deterministic": true,
+    "reproduce": "bash /app/output/reproduce.sh"
+  },
+  "figure": "figure.svg",
+  "caption": "figure_caption.md",
+  "report": "figure_report.md",
+  "stats": "stats.json",
+  "code": "reproduce.sh",
+  "audit": "figure_audit.md",
+  "output_contract": {
+    "figure": "figure.svg",
+    "caption": "figure_caption.md",
+    "report": "figure_report.md",
+    "stats": "stats.json",
+    "code": "reproduce.sh",
+    "audit": "figure_audit.md"
+  },
+  "output_contract_values": {
+    "figure": "figure.svg",
+    "caption": "figure_caption.md",
+    "report": "figure_report.md",
+    "stats": "stats.json",
+    "code": "reproduce.sh",
+    "audit": "figure_audit.md"
+  }
+}

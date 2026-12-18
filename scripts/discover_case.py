@@ -10,6 +10,7 @@ import argparse
 from pathlib import Path
 
 import caseio
+import datalib
 
 
 def main():

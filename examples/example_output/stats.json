@@ -1,0 +1,237 @@
+{
+  "figure_id": "fig1",
+  "chart": "bar",
+  "intent": "comparison",
+  "question": "Does compressive strength differ across curing ages?",
+  "table_id": "concrete.csv",
+  "rows_used": 89,
+  "warnings": [],
+  "groups": [
+    {
+      "n": 29,
+      "mean": 42.79965517241379,
+      "sd": 8.767091260079457,
+      "sem": 1.6280079763695308,
+      "median": 43.04,
+      "q1": 37.56,
+      "q3": 50.22,
+      "min": 26.18,
+      "max": 55.95,
+      "ci95_low": 39.46483200671882,
+      "ci95_high": 46.134478338108764,
+      "skewness": -0.15335757619909932,
+      "kurtosis_excess": -1.0538345767743622,
+      "error": {
+        "type": "sd",
+        "low": 34.03256391233434,
+        "high": 51.56674643249325
+      },
+      "x": "7",
+      "x_raw": 7,
+      "series": null
+    },
+    {
+      "n": 30,
+      "mean": 46.09433333333333,
+      "sd": 9.113130989774131,
+      "sem": 1.6638224708662244,
+      "median": 48.739999999999995,
+      "q1": 37.56,
+      "q3": 52.8775,
+      "min": 26.22,
+      "max": 61.02,
+      "ci95_low": 42.69143429667126,
+      "ci95_high": 49.4972323699954,
+      "skewness": -0.3471296299057191,
+      "kurtosis_excess": -1.0702985298636996,
+      "error": {
+        "type": "sd",
+        "low": 36.981202343559204,
+        "high": 55.20746432310746
+      },
+      "x": "28",
+      "x_raw": 28,
+      "series": null
+    },
+    {
+      "n": 30,
+      "mean": 51.71333333333334,
+      "sd": 8.621442128079043,
+      "sem": 1.5740527772580784,
+      "median": 51.235,
+      "q1": 46.162499999999994,
+      "q3": 58.855000000000004,
+      "min": 30.87,
+      "max": 64.47,
+      "ci95_low": 48.49403393500382,
+      "ci95_high": 54.932632731662856,
+      "skewness": -0.5514744975887027,
+      "kurtosis_excess": -0.4626245086085494,
+      "error": {
+        "type": "sd",
+        "low": 43.0918912052543,
+        "high": 60.33477546141238
+      },
+      "x": "90",
+      "x_raw": 90,
+      "series": null
+    }
+  ],
+  "x_categories": [
+    "7",
+    "28",
+    "90"
+  ],
+  "series": [
+    "data"
+  ],
+  "error_type": "sd",
+  "tests": {
+    "primary": {
+      "test": "anova",
+      "valid": true,
+      "statistic": 7.696280047725766,
+      "df_between": 2,
+      "df_within": 86,
+      "p_value": 0.0008417276298878285,
+      "ss_between": 1202.0707225868543,
+      "ss_within": 6716.107099885058,
+      "eta_squared": 0.15181153411020384,
+      "group_means": [
+        42.79965517241379,
+        46.09433333333333,
+        51.71333333333334
+      ],
+      "group_ns": [
+        29,
+        30,
+        30
+      ]
+    },
+    "assumption_screening": {
+      "skewness": -0.28527864491092064,
+      "kurtosis_excess": -0.8136602196117746,
+      "n": 89,
+      "normal_screen_pass": true,
+      "note": "skew/kurtosis screen only (|skew|<=1 and |excess kurtosis|<=2); not a formal normality test"
+    },
+    "pairwise": [
+      {
+        "test": "welch_t",
+        "valid": true,
+        "statistic": -1.4153532121342967,
+        "df": 56.99898790222064,
+        "p_value": 0.16240569822369655,
+        "mean1": 42.79965517241379,
+        "mean2": 46.09433333333333,
+        "diff": -3.2946781609195384,
+        "se_diff": 2.3278133915076182,
+        "ci95_diff": [
+          -7.956045866896705,
+          1.3666895450576284
+        ],
+        "cohens_d": -0.36833366357945435,
+        "n1": 29,
+        "n2": 30,
+        "group1": "7",
+        "group2": "28",
+        "p_adj": 0.16240569822369655
+      },
+      {
+        "test": "welch_t",
+        "valid": true,
+        "statistic": -3.9362324214267743,
+        "df": 56.85072185858836,
+        "p_value": 0.0002280992479063215,
+        "mean1": 42.79965517241379,
+        "mean2": 51.71333333333334,
+        "diff": -8.913678160919545,
+        "se_diff": 2.2645202840152883,
+        "ci95_diff": [
+          -13.448559878674702,
+          -4.378796443164388
+        ],
+        "cohens_d": -1.0253510521840612,
+        "n1": 29,
+        "n2": 30,
+        "group1": "7",
+        "group2": "90",
+        "p_adj": 0.0006842977437189645
+      },
+      {
+        "test": "welch_t",
+        "valid": true,
+        "statistic": -2.4532797150963717,
+        "df": 57.822487629110285,
+        "p_value": 0.017192298686507852,
+        "mean1": 46.09433333333333,
+        "mean2": 51.71333333333334,
+        "diff": -5.619000000000007,
+        "se_diff": 2.2904033182287478,
+        "ci95_diff": [
+          -10.204040060535647,
+          -1.033959939464368
+        ],
+        "cohens_d": -0.6334340986771151,
+        "n1": 30,
+        "n2": 30,
+        "group1": "28",
+        "group2": "90",
+        "p_adj": 0.034384597373015705
+      }
+    ],
+    "alpha": 0.05,
+    "adjust": "holm"
+  },
+  "prep": {
+    "label": "concrete.csv",
+    "rows_in": 91,
+    "rows_out": 89,
+    "rows_removed_total": 2,
+    "columns_out": [
+      "Cement (kg/m3)",
+      "Curing age (days)",
+      "Compressive strength (MPa)",
+      "混合类型"
+    ],
+    "log_entries": 2,
+    "steps": [
+      {
+        "rule": "duplicates",
+        "detail": "drop_exact on ['Curing age (days)', 'Compressive strength (MPa)'] keep=first",
+        "rows_before": 91,
+        "rows_after": 90,
+        "removed": 1,
+        "examples": [
+          {
+            "_row": 0,
+            "Curing age (days)": 7,
+            "Compressive strength (MPa)": 42.02
+          }
+        ]
+      },
+      {
+        "rule": "missing_default",
+        "detail": "drop rows with missing values in used columns ['Cement (kg/m3)', 'Curing age (days)', 'Compressive strength (MPa)', '混合类型']",
+        "rows_before": 90,
+        "rows_after": 89,
+        "removed": 1,
+        "examples": [
+          {
+            "_row": 3,
+            "missing": [
+              "Compressive strength (MPa)"
+            ]
+          }
+        ]
+      }
+    ],
+    "table_rows_total": 91,
+    "table_id": "concrete.csv",
+    "used_columns": [
+      "Curing age (days)",
+      "Compressive strength (MPa)"
+    ]
+  },
+  "issues": []
+}

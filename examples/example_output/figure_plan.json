@@ -1,0 +1,111 @@
+{
+  "case_id": "SYN-VIZ-01",
+  "figures": [
+    {
+      "id": "fig1",
+      "question": "Does compressive strength differ across curing ages?",
+      "intent": "comparison",
+      "chart": "bar",
+      "table": "concrete.csv",
+      "x": {
+        "column": "Curing age (days)",
+        "label": "Curing age",
+        "unit": "days"
+      },
+      "y": {
+        "column": "Compressive strength (MPa)",
+        "label": "Compressive strength",
+        "unit": "MPa"
+      },
+      "error": {
+        "type": "sd"
+      },
+      "stat_test": {
+        "type": "auto",
+        "alpha": 0.05,
+        "adjust": "holm"
+      },
+      "title": "Compressive strength by curing age",
+      "notes": [
+        "Synthetic demo data; strengths are illustrative only."
+      ],
+      "style": {
+        "width_mm": 90,
+        "height_mm": 72,
+        "font_pt": 8,
+        "palette": "okabe_ito",
+        "dpi": 300,
+        "formats": [
+          "svg"
+        ],
+        "grayscale_safe": true,
+        "grid": true
+      },
+      "export": {
+        "svg": "figure.svg",
+        "png": "fig1.png",
+        "data": "figure_data.csv",
+        "caption": "figure_caption.md",
+        "stats": "stats.json"
+      },
+      "annotate": {
+        "n": true,
+        "values": true,
+        "stats": "auto"
+      },
+      "aggregate": "mean"
+    },
+    {
+      "id": "fig2",
+      "question": "Is cement content associated with compressive strength?",
+      "intent": "correlation",
+      "chart": "scatter",
+      "table": "concrete.csv",
+      "x": {
+        "column": "Cement (kg/m3)",
+        "label": "Cement content",
+        "unit": "kg/m3"
+      },
+      "y": {
+        "column": "Compressive strength (MPa)",
+        "label": "Compressive strength",
+        "unit": "MPa"
+      },
+      "fit": "linear",
+      "title": "Cement content and compressive strength",
+      "style": {
+        "width_mm": 90,
+        "height_mm": 72,
+        "font_pt": 8,
+        "palette": "okabe_ito",
+        "dpi": 300,
+        "formats": [
+          "svg"
+        ],
+        "grayscale_safe": true,
+        "grid": true
+      },
+      "export": {
+        "svg": "correlation.svg",
+        "png": "fig2.png",
+        "data": "correlation_data.csv",
+        "caption": "correlation_caption.md",
+        "stats": "correlation_stats.json"
+      },
+      "annotate": {
+        "n": true,
+        "values": true,
+        "stats": "auto"
+      },
+      "stat_test": {
+        "type": "auto",
+        "alpha": 0.05,
+        "adjust": "holm"
+      }
+    }
+  ],
+  "data_rules": {},
+  "notes": [
+    "Synthetic demo case (not an official/hidden case)."
+  ]
+}
