@@ -1,0 +1,80 @@
+{
+  "datasets": [
+    {
+      "id": "main",
+      "table": "REPLACE_WITH_TABLE_ID",
+      "rename": {}
+    }
+  ],
+  "cleaning": {
+    "main": {
+      "missing": [],
+      "missing_default": "keep",
+      "duplicates": [],
+      "outliers": [],
+      "filters": [],
+      "derive": []
+    }
+  },
+  "analyses": [
+    {
+      "id": "q1",
+      "type": "descriptive",
+      "data": "main",
+      "columns": [],
+      "title": "Data overview",
+      "chart": "histogram",
+      "hist_column": "REPLACE_NUMERIC_COLUMN",
+      "bins": 20
+    },
+    {
+      "id": "q2",
+      "type": "group_comparison",
+      "data": "main",
+      "outcome": "REPLACE_NUMERIC_OUTCOME",
+      "group": "REPLACE_GROUP_COLUMN",
+      "title": "Group comparison",
+      "test": "auto",
+      "alpha": 0.05,
+      "adjust": "holm"
+    },
+    {
+      "id": "q3",
+      "type": "correlation",
+      "data": "main",
+      "columns": ["REPLACE_X_COLUMN", "REPLACE_Y_COLUMN"],
+      "title": "Correlation"
+    },
+    {
+      "id": "q4",
+      "type": "regression",
+      "data": "main",
+      "outcome": "REPLACE_OUTCOME_COLUMN",
+      "predictors": ["REPLACE_PREDICTOR_1", "REPLACE_PREDICTOR_2"],
+      "title": "Regression"
+    },
+    {
+      "id": "q5",
+      "type": "contingency",
+      "data": "main",
+      "row": "REPLACE_CATEGORY_1",
+      "col": "REPLACE_CATEGORY_2",
+      "title": "Contingency"
+    },
+    {
+      "id": "q6",
+      "type": "frequency",
+      "data": "main",
+      "columns": [],
+      "title": "Counts"
+    }
+  ],
+  "report": {
+    "title": "Analysis title",
+    "summary": "What question does this analysis answer?",
+    "limitations": []
+  },
+  "figures": "auto",
+  "chart_png": true,
+  "output_contract_map": {}
+}
