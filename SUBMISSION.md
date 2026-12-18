@@ -24,7 +24,7 @@
 `/skills/weekly-skill`，Agent 在 `/input/case.json` + `/input/task.md` + 数据上执行，写 `/app/output`，
 `result.json` 含 `case_id` 与全部 `output_contract` 字段。只依赖 Python 3 标准库。
 
-**文件清单**（56 个文本文件，约 600 KB，无二进制/符号链接）：
+**文件清单**（50 个文本文件，约 470 KB，无二进制/符号链接）：
 
 | 目录 | 内容 |
 |---|---|

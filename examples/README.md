@@ -21,7 +21,7 @@ previews):
 | `clean_concrete.csv`, `clean_samples.csv` | cleaned rows the statistics were computed from |
 | `report_claims.json` | every reported number/table row with its results path + formatter |
 | `q1.svg` (histogram), `q2.svg` (mean±SD bars, ANOVA subtitle), `q3.svg`/`q4.svg` (scatter + OLS line + annotations), `q6.svg`, `q8.svg` | auto-generated figures |
-| `figure_captions.md`, `analysis_audit.md`, `validation.json` | captions, human-readable audit, machine audit (pass=52, fail=0) |
+| `figure_captions.md`, `report_claims.json` | chart captions and the claim registry behind every reported number (audit = `validation.json`/`analysis_audit.md` are regenerated at run time and omitted here) |
 | `analysis_plan.json`, `reproduce.sh` | the exact plan and commands |
 | `result.json` | case_id + contract fields + analyses summary + artifacts/provenance/uncertainty |
 
